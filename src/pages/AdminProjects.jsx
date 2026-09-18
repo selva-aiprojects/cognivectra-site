@@ -132,6 +132,12 @@ export default function AdminProjects() {
                 </div>
             </header>
 
+            {error && (
+                <div style={{ padding: '1rem', marginBottom: '1rem', background: 'rgba(239, 68, 68, 0.1)', border: '1px solid #ef4444', borderRadius: '8px', color: '#ef4444' }}>
+                    {error}
+                </div>
+            )}
+
             {/* DELIVERY KPI STRIP */}
             <div className="admin-kpi-strip">
                 <div className="kpi-card glass-panel">

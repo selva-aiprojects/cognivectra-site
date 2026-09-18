@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { supabase } from '../lib/supabase';
 import { useNavigate, Link, useLocation, Outlet } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -21,22 +21,13 @@ import BrandLogo from '../components/BrandLogo';
 import '../admin.css';
 
 export default function AdminLayout({ children }) {
-    const { tenant, isModuleEnabled, loading: tenantLoading } = useTenant();
+    const { tenant, isModuleEnabled } = useTenant();
     const navigate = useNavigate();
     const location = useLocation();
     const [loading, setLoading] = useState(true);
     const [sidebarOpen, setSidebarOpen] = useState(false);
 
-    useEffect(() => {
-        checkAuth();
-    }, [location.pathname]);
-
-    // Close sidebar on navigation (mobile)
-    useEffect(() => {
-        setSidebarOpen(false);
-    }, [location.pathname]);
-
-    async function checkAuth() {
+    const checkAuth = useCallback(async () => {
         const { data: { session } } = await supabase.auth.getSession();
         if (!session) {
             navigate('/login');
@@ -56,7 +47,20 @@ export default function AdminLayout({ children }) {
         }
 
         setLoading(false);
-    }
+    }, [isModuleEnabled, location.pathname, navigate]);
+
+    useEffect(() => {
+        const timer = setTimeout(() => {
+            checkAuth();
+        }, 0);
+        return () => clearTimeout(timer);
+    }, [checkAuth]);
+
+    // Close sidebar on navigation (mobile)
+    useEffect(() => {
+        const timer = setTimeout(() => setSidebarOpen(false), 0);
+        return () => clearTimeout(timer);
+    }, [location.pathname]);
 
     const handleSignOut = async () => {
         await supabase.auth.signOut();

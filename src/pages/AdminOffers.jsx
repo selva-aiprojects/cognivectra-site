@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { supabase } from '../lib/supabase';
 import { useNavigate, Link } from 'react-router-dom';
 import { LuSparkles, LuCircleCheck, LuFilePen, LuPrinter, LuEye, LuCircleAlert, LuPlus, LuSend, LuFileSearch } from 'react-icons/lu';
@@ -55,9 +55,19 @@ export default function AdminOffers() {
         signatoryTitle: 'Principal Architect & Founder'
     });
 
+    const checkAuth = useCallback(async () => {
+        const { data: { session } } = await supabase.auth.getSession();
+        if (!session) {
+            navigate('/login');
+            return;
+        }
+        setUser(session.user);
+        setLoading(false);
+    }, [navigate]);
+
     useEffect(() => {
         checkAuth();
-    }, []);
+    }, [checkAuth]);
 
     useEffect(() => {
         if (user) {
@@ -66,16 +76,6 @@ export default function AdminOffers() {
             fetchCompensationPackages();
         }
     }, [user]);
-
-    async function checkAuth() {
-        const { data: { session } } = await supabase.auth.getSession();
-        if (!session) {
-            navigate('/login');
-            return;
-        }
-        setUser(session.user);
-        setLoading(false);
-    }
 
     async function fetchOffers() {
         try {
@@ -126,12 +126,6 @@ export default function AdminOffers() {
         setOfferData(prev => ({ ...prev, [name]: value }));
     }
 
-    function handleBenefitChange(index, value) {
-        const newBenefits = [...offerData.benefits];
-        newBenefits[index] = value;
-        setOfferData(prev => ({ ...prev, benefits: newBenefits }));
-    }
-
     function selectApplication(app) {
         setSelectedApplication(app);
         setOfferData(prev => ({
@@ -153,7 +147,6 @@ export default function AdminOffers() {
         const basic = midCtc * (pkg.basic_salary_percentage / 100);
         const hra = midCtc * (pkg.hra_percentage / 100);
         const special = midCtc * (pkg.special_allowance_percentage / 100);
-        const bonus = midCtc * (pkg.performance_bonus_percentage / 100);
 
         const formatAmount = (amount) => {
             return pkg.currency === 'INR'

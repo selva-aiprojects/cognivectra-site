@@ -1,5 +1,5 @@
-import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { FaPalette, FaCheck } from "react-icons/fa";
 
 export default function ThemeSwitcher({ theme, setTheme }) {

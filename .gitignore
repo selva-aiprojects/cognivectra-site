@@ -28,6 +28,7 @@ test-results/
 playwright-report/
 blob-report/
 playwright-artifacts/
+test_results.txt
 
 # ── Security: Secrets & Keys ──────────────────────────────────────────────────
 # NEVER commit real secrets. .env.example files (placeholders only) are allowed.

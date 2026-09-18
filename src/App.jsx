@@ -44,7 +44,6 @@ const HealthezeeDetail = lazy(() => import("./pages/HealthezeeDetail.jsx"));
 const EduPortalDetail = lazy(() => import("./pages/EduPortalDetail.jsx"));
 
 
-import chatIcon from "./assets/chat-icon.svg";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import { trackPageView } from "./lib/analytics";
@@ -67,21 +66,23 @@ export default function App() {
 
   /* Scroll to top/section on route change */
   useEffect(() => {
-    setIsChatOpen(false);
+    const timer = setTimeout(() => {
+      setIsChatOpen(false);
+
+      // Check for demo request in URL
+      const urlParams = new URLSearchParams(location.search);
+      const product = urlParams.get('product');
+      if (product) {
+        setDemoPlatform(product);
+        setIsDemoModalOpen(true);
+      }
+    }, 0);
 
     // Track Page View
     trackPageView(location.pathname);
 
-    // Check for demo request in URL
-    const urlParams = new URLSearchParams(location.search);
-    const product = urlParams.get('product');
-    if (product) {
-      setDemoPlatform(product);
-      setIsDemoModalOpen(true);
-    }
-
     // Global Auth Logic: Handle Password Recovery redirections
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, _session) => {
       console.log("🔔 App Auth Event:", event);
       if (event === "PASSWORD_RECOVERY") {
         console.log("🚀 Global Intercept: Password Recovery event detected via Event.");
@@ -107,10 +108,12 @@ export default function App() {
     } else {
       window.scrollTo(0, 0);
     }
+
     return () => {
+      clearTimeout(timer);
       subscription.unsubscribe();
     };
-  }, [location.pathname, location.hash, location.search, navigate]);
+  }, [location, navigate]);
 
   const showChatbot = true;
 

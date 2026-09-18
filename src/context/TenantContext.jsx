@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
 import { supabase } from '../lib/supabase';
 
 const TenantContext = createContext();
@@ -7,11 +7,15 @@ export const TenantProvider = ({ children }) => {
     const [tenant, setTenant] = useState(null);
     const [loading, setLoading] = useState(true);
 
-    useEffect(() => {
-        fetchTenantConfig();
-    }, []);
+    const applyBranding = (branding) => {
+        if (!branding) return;
+        const root = document.documentElement;
+        if (branding.primary_color) root.style.setProperty('--accent-primary', branding.primary_color);
+        if (branding.secondary_color) root.style.setProperty('--accent-secondary', branding.secondary_color);
+        if (branding.font_family) root.style.setProperty('--font-main', branding.font_family);
+    };
 
-    const fetchTenantConfig = async () => {
+    const fetchTenantConfig = useCallback(async () => {
         try {
             // 1. Detect subdomain (e.g. client1.cognivectra.com)
             const hostname = window.location.hostname;
@@ -64,15 +68,11 @@ export const TenantProvider = ({ children }) => {
         } finally {
             setLoading(false);
         }
-    };
+    }, []);
 
-    const applyBranding = (branding) => {
-        if (!branding) return;
-        const root = document.documentElement;
-        if (branding.primary_color) root.style.setProperty('--accent-primary', branding.primary_color);
-        if (branding.secondary_color) root.style.setProperty('--accent-secondary', branding.secondary_color);
-        if (branding.font_family) root.style.setProperty('--font-main', branding.font_family);
-    };
+    useEffect(() => {
+        fetchTenantConfig();
+    }, [fetchTenantConfig]);
 
     const isModuleEnabled = (moduleName) => {
         return tenant?.enabled_modules?.includes(moduleName) || false;
@@ -85,6 +85,7 @@ export const TenantProvider = ({ children }) => {
     );
 };
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const useTenant = () => {
     const context = useContext(TenantContext);
     if (!context) {

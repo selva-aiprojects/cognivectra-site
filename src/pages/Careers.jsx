@@ -87,7 +87,7 @@ export default function Careers() {
             const fileName = `${Date.now()}_${formData.full_name.replace(/\s+/g, '_')}.${fileExt}`;
             const filePath = `${fileName}`;
 
-            const { data: uploadData, error: uploadError } = await supabase.storage
+            const { error: uploadError } = await supabase.storage
                 .from('resumes')
                 .upload(filePath, formData.resume);
 

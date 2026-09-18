@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { Helmet } from "react-helmet-async";
 import {
@@ -17,7 +16,6 @@ import aiImage from "../assets/generated/cap-ai-3d-8k.png";
 import advisoryImage from "../assets/generated/cap-advisory-3d-8k.png";
 
 import missionHero from "../assets/generated/hero-whoweare-ultra-8k.png";
-import engagementHero from "../assets/hero-engagement-ultra.png";
 
 export default function WhoWeAre() {
   return (

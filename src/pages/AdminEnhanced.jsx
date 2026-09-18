@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { supabase } from "../lib/supabase";
 import { Link, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
@@ -29,7 +29,7 @@ import { useTenant } from "../context/TenantContext";
 
 export default function AdminEnhanced() {
   const [posts, setPosts] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [editingPost, setEditingPost] = useState(null);
   const [publishingTo, setPublishingTo] = useState({});
   const [publishStatus, setPublishStatus] = useState({}); // { postId: { platform: { status, error } } }
@@ -58,9 +58,15 @@ export default function AdminEnhanced() {
 
   const navigate = useNavigate();
 
+  const checkUser = useCallback(async () => {
+    const { data: { session } } = await supabase.auth.getSession();
+    if (!session) navigate("/login");
+    else fetchAdminData();
+  }, [navigate]);
+
   useEffect(() => {
     checkUser();
-  }, []);
+  }, [checkUser]);
 
   useEffect(() => {
     // Reset tab to a valid default when switching consoles
@@ -70,12 +76,6 @@ export default function AdminEnhanced() {
       setActiveTab('applicants');
     }
   }, [activeConsole]);
-
-  async function checkUser() {
-    const { data: { session } } = await supabase.auth.getSession();
-    if (!session) navigate("/login");
-    else fetchAdminData();
-  }
 
   async function handleSignOut() {
     await supabase.auth.signOut();
@@ -220,7 +220,7 @@ export default function AdminEnhanced() {
 
     setLoading(true);
     try {
-      const { data, error } = await supabase.functions.invoke('generate-offer-document', {
+      const { error } = await supabase.functions.invoke('generate-offer-document', {
         body: {
           ...offerData,
           candidate_email: selectedApplication.email,
@@ -462,6 +462,12 @@ export default function AdminEnhanced() {
           <button onClick={handleSignOut} className="btn-outline" style={{ fontSize: '0.8rem' }}><LuLogOut /> Terminate Session</button>
         </div>
       </header>
+
+      {loading && (
+        <div style={{ padding: '0.75rem', marginBottom: '1rem', background: 'var(--admin-accent-soft)', borderRadius: '8px', color: 'var(--admin-accent)', fontWeight: '600', textAlign: 'center' }}>
+          Processing request...
+        </div>
+      )}
 
       {/* OMNI KPI STRIP */}
       <div className="admin-kpi-strip">
@@ -960,11 +966,9 @@ export default function AdminEnhanced() {
                     <p>No active talent packets detected.</p>
                   </div>
                 ) : (
-                  applications.map((app, idx) => (
-                    <motion.div
+                  applications.map((app) => (
+                    <div
                       key={app.id}
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
                       className="glass-panel"
                       style={{ padding: '1.5rem 2rem', border: '1px solid var(--admin-border)', display: 'grid', gridTemplateColumns: '1fr auto', gap: '2rem', alignItems: 'center' }}
                     >
@@ -976,7 +980,7 @@ export default function AdminEnhanced() {
                          <div style={{ display: 'flex', gap: '1rem', fontSize: '0.8rem', color: 'var(--admin-text-muted)', fontWeight: '700' }}>
                           <span>{app.email}</span>
                           <span>•</span>
-                          <span>{app.experience_years} Years Exp.</span>
+                          <span>Applied: {new Date(app.created_at).toLocaleDateString()}</span>
                         </div>
                       </div>
                       <div style={{ display: 'flex', gap: '1rem' }}>
@@ -991,7 +995,7 @@ export default function AdminEnhanced() {
                           <FaFileContract style={{ marginRight: '0.5rem' }} /> Engineer Offer
                         </button>
                       </div>
-                    </motion.div>
+                    </div>
                   ))
                 )}
               </>

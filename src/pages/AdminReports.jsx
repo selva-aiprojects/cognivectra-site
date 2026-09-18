@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useMemo } from "react";
+import React, { useEffect, useState, useMemo, useCallback } from "react";
 import { supabase } from "../lib/supabase";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
@@ -80,11 +80,7 @@ export default function AdminReports() {
   const [filterScore, setFilterScore] = useState("all");
   const [filterStage, setFilterStage] = useState("all");
 
-  useEffect(() => {
-    fetchLeads();
-  }, []);
-
-  async function fetchLeads() {
+  const fetchLeads = useCallback(async () => {
     setLoading(true);
     try {
       const { data, error } = await supabase
@@ -106,7 +102,14 @@ export default function AdminReports() {
       setUsingMock(true);
     }
     setLoading(false);
-  }
+  }, []);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      fetchLeads();
+    }, 0);
+    return () => clearTimeout(timer);
+  }, [fetchLeads]);
 
   const filteredLeads = useMemo(() => {
     return leads.filter((l) => {

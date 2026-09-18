@@ -1,11 +1,10 @@
 import { useState, useEffect } from 'react';
 import { supabase } from '../lib/supabase';
-import { useNavigate, Link, useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { LuCircleCheck, LuFilePen, LuPlus, LuSparkles, LuCircleAlert, LuTrash2, LuBriefcase } from 'react-icons/lu';
 import { motion, AnimatePresence } from 'framer-motion';
 
 export default function AdminJobs() {
-    const navigate = useNavigate();
     const [jobs, setJobs] = useState([]);
     const [loading, setLoading] = useState(true);
     const [showForm, setShowForm] = useState(false);

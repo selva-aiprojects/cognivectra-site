@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import { FaEnvelope, FaWhatsapp, FaFacebook, FaLinkedin, FaTwitter } from "react-icons/fa";
-const logo = "/logo-enterprise.png";
 import { trackEvent } from "../lib/analytics";
 import BrandLogo from "./BrandLogo";
 

@@ -1,5 +1,32 @@
 import { useEffect } from 'react';
 
+class Particle {
+    constructor(x, y) {
+        this.x = x;
+        this.y = y;
+        this.vx = (Math.random() - 0.5) * 2;
+        this.vy = (Math.random() - 0.5) * 2;
+        this.size = Math.random() * 2 + 1;
+        this.life = 1;
+        this.color = Math.random() > 0.5 ? '#6366f1' : '#06b6d4'; // Indigo or Cyan
+    }
+
+    update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        this.life -= 0.02;
+        this.size *= 0.95;
+    }
+
+    draw(ctx) {
+        ctx.fillStyle = this.color;
+        ctx.globalAlpha = this.life;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+    }
+}
+
 const CursorTrail = () => {
     useEffect(() => {
         // Cyber-Physical Cursor Trail Effect
@@ -39,33 +66,6 @@ const CursorTrail = () => {
             mouse.y = e.clientY;
             createParticle(mouse.x, mouse.y);
         });
-
-        class Particle {
-            constructor(x, y) {
-                this.x = x;
-                this.y = y;
-                this.vx = (Math.random() - 0.5) * 2;
-                this.vy = (Math.random() - 0.5) * 2;
-                this.size = Math.random() * 2 + 1;
-                this.life = 1;
-                this.color = Math.random() > 0.5 ? '#6366f1' : '#06b6d4'; // Indigo or Cyan
-            }
-
-            update() {
-                this.x += this.vx;
-                this.y += this.vy;
-                this.life -= 0.02;
-                this.size *= 0.95;
-            }
-
-            draw(ctx) {
-                ctx.fillStyle = this.color;
-                ctx.globalAlpha = this.life;
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctx.fill();
-            }
-        }
 
         function createParticle(x, y) {
             // Limit opacity/density

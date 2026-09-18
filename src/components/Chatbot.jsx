@@ -53,25 +53,28 @@ export default function Chatbot({ isOpen, setIsOpen }) {
   ========================= */
   useEffect(() => {
     if (hydratedRef.current) return;
-
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return;
-
-      const parsed = JSON.parse(raw);
-      setMessages(parsed.messages || []);
-      setCurrentStep(parsed.currentStep || "greeting");
-      setUserData(parsed.userData || {});
-      hasGreetedRef.current = parsed.hasGreeted || false;
-
-      if ((parsed.messages || []).length > 0) {
-        setShowResumeBanner(true);
-      }
-    } catch {
-      localStorage.removeItem(STORAGE_KEY);
-    }
-
     hydratedRef.current = true;
+
+    const timer = setTimeout(() => {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+
+        const parsed = JSON.parse(raw);
+        setMessages(parsed.messages || []);
+        setCurrentStep(parsed.currentStep || "greeting");
+        setUserData(parsed.userData || {});
+        hasGreetedRef.current = parsed.hasGreeted || false;
+
+        if ((parsed.messages || []).length > 0) {
+          setShowResumeBanner(true);
+        }
+      } catch {
+        localStorage.removeItem(STORAGE_KEY);
+      }
+    }, 0);
+
+    return () => clearTimeout(timer);
   }, []);
 
   useEffect(() => {
@@ -87,19 +90,6 @@ export default function Chatbot({ isOpen, setIsOpen }) {
       })
     );
   }, [messages, currentStep, userData]);
-
-  /* =========================
-     Initial Greeting
-  ========================= */
-  useEffect(() => {
-    if (isOpen && !hasGreetedRef.current && messages.length === 0) {
-      hasGreetedRef.current = true;
-      trackEvent('chat_initialized', { location: window.location.pathname });
-      addBotMessage(
-        "👋 Hello! I'm your virtual assistant. I can help you choose the right technology solution. What’s your name?"
-      );
-    }
-  }, [isOpen]);
 
   /* =========================
      Helpers
@@ -123,9 +113,27 @@ export default function Chatbot({ isOpen, setIsOpen }) {
   };
 
   /* =========================
+     Initial Greeting
+  ========================= */
+  useEffect(() => {
+    if (isOpen && !hasGreetedRef.current && messages.length === 0) {
+      hasGreetedRef.current = true;
+      trackEvent('chat_initialized', { location: window.location.pathname });
+      const timer = setTimeout(() => {
+        addBotMessage(
+          "👋 Hello! I'm your virtual assistant. I can help you choose the right technology solution. What’s your name?"
+        );
+      }, 0);
+      return () => clearTimeout(timer);
+    }
+  }, [isOpen, messages.length]);
+
+  /* =========================
      Core Flow
   ========================= */
   const processResponse = (response) => {
+    addUserMessage(response);
+
     const newUserData = { ...userData };
 
     switch (currentStep) {
@@ -142,10 +150,10 @@ export default function Chatbot({ isOpen, setIsOpen }) {
         fetchServerResume(response);
         addBotMessage("What stage is your startup at?");
         pushOptions([
-          { value: "idea", label: "Idea / Pre-Seed" },
-          { value: "mvp", label: "MVP / Seed" },
-          { value: "launched", label: "Launched / Growing" },
-          { value: "series-a", label: "Series A+" },
+          { value: "mvp", label: "Build MVP Fast" },
+          { value: "scale", label: "Scale Architecture" },
+          { value: "security", label: "Security & Compliance" },
+          { value: "ai", label: "Integrate AI" },
         ]);
         setCurrentStep("stage");
         break;
@@ -184,7 +192,7 @@ export default function Chatbot({ isOpen, setIsOpen }) {
         setCurrentStep("budget");
         break;
 
-      case "budget":
+      case "budget": {
         newUserData.budget = response;
         setUserData(newUserData);
 
@@ -201,6 +209,7 @@ export default function Chatbot({ isOpen, setIsOpen }) {
           setCurrentStep("complete");
         }, 1200);
         break;
+      }
 
       default:
         break;

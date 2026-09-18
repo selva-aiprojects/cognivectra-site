@@ -67,7 +67,7 @@ export default function AdminBlog() {
         }
     }
 
-    async function triggerSocialPublishing(postId, slug) {
+    async function triggerSocialPublishing(postId) {
         setBroadcasting(postId);
         try {
             console.log(`Triggering social publishing for post ${postId}...`);

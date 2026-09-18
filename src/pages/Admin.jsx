@@ -7,10 +7,8 @@ import {
   LuGem, LuCircleCheck, LuRocket, LuBuilding2, LuUserCheck, LuCode, LuChartBar, LuClock, 
   LuRefreshCw, LuActivity, LuZap, LuTarget, LuDollarSign, LuTrendingUp, LuSignal
 } from 'react-icons/lu';
-import { useTenant } from '../context/TenantContext';
 
 export default function Admin() {
-  const { isModuleEnabled, tenant } = useTenant();
   const [loading, setLoading] = useState(true);
   const [metrics, setMetrics] = useState({
     total_active_clients: 0,

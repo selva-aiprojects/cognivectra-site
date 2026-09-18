@@ -18,12 +18,10 @@ import resultsImg from "../assets/generated/hero-results-8k.png";
 import industriesImg from "../assets/generated/hero-industries-ultra-8k.png";
 import aboutImg from "../assets/generated/hero-whoweare-ultra-8k.png";
 
-const logo = "/logo-enterprise.png";
-
 import ThemeSwitcher from "./ThemeSwitcher";
 import BrandLogo from "./BrandLogo";
 
-export default function SimpleNavbar({ setIsChatOpen, setIsDemoModalOpen, setDemoPlatform, setIsSearchOpen, theme, setTheme }) {
+export default function SimpleNavbar({ setIsChatOpen, setIsSearchOpen, theme, setTheme }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeMenu, setActiveMenu] = useState(null);
@@ -32,13 +30,12 @@ export default function SimpleNavbar({ setIsChatOpen, setIsDemoModalOpen, setDem
   const mobileToggleRef = useRef(null);
 
   useEffect(() => {
-    if (mobileMenuOpen) {
+    const timer = setTimeout(() => {
       setMobileMenuOpen(false);
-      // Return focus to toggle when navigating away
-      mobileToggleRef.current?.focus();
-    }
-    setActiveMenu(null);
-  }, [location]);
+      setActiveMenu(null);
+    }, 0);
+    return () => clearTimeout(timer);
+  }, [location.pathname]);
 
   useEffect(() => {
     if (mobileMenuOpen) {
@@ -72,11 +69,6 @@ export default function SimpleNavbar({ setIsChatOpen, setIsDemoModalOpen, setDem
   const handleMouseLeave = () => {
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
     timeoutRef.current = setTimeout(() => setActiveMenu(null), 100);
-  };
-
-  const handleDemoRequest = (platform = 'general') => {
-    setDemoPlatform(platform);
-    setIsDemoModalOpen(true);
   };
 
   const menuData = {

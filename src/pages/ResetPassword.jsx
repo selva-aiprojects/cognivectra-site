@@ -11,7 +11,7 @@ export default function ResetPassword() {
     const [loading, setLoading] = useState(false);
     const [initializing, setInitializing] = useState(true);
     const [message, setMessage] = useState({ type: '', text: '' });
-    const [isConfirmed, setIsConfirmed] = useState(false);
+    const [_isConfirmed, setIsConfirmed] = useState(false);
     const [needsConfirmation, setNeedsConfirmation] = useState(false);
     const navigate = useNavigate();
 

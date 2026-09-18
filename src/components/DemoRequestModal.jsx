@@ -28,14 +28,6 @@ const DemoRequestModal = ({ isOpen, onClose, platform = 'general' }) => {
     'general': 'General Inquiry'
   };
 
-  const companySizes = [
-    '1-10 employees',
-    '11-50 employees',
-    '51-200 employees',
-    '201-500 employees',
-    '500+ employees'
-  ];
-
   const timelines = [
     'Immediate (within 1 month)',
     'Soon (1-3 months)',

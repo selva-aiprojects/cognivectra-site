@@ -5,7 +5,6 @@ import ReactMarkdown from "react-markdown";
 import { supabase } from "../lib/supabase";
 import { FaCalendarAlt, FaClock, FaUser, FaArrowLeft, FaShareAlt, FaFacebook } from "react-icons/fa";
 import { Helmet } from 'react-helmet-async';
-import blogHero from "../assets/hero-automation-new.png";
 
 export default function BlogPost() {
   const { slug } = useParams();
