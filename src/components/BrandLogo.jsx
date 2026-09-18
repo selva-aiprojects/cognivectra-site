@@ -71,7 +71,7 @@ export default function BrandLogo({ size = 'default', className = '', onClick = 
       >
         {!imgError ? (
           <img 
-            src="/favicon.png?v=nanobanana_v2" 
+            src="/favicon.png?v=20260918_v3" 
             alt="CogniVectra Quantum Core" 
             onError={() => setImgError(true)}
             style={{ 
