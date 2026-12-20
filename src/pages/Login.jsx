@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { FaLock, FaEnvelope, FaSpinner, FaChevronRight, FaGlobe, FaShieldAlt } from 'react-icons/fa';
 import { Helmet } from 'react-helmet-async';
 import { useTenant } from '../context/TenantContext';
+import BrandLogo from '../components/BrandLogo';
 import '../admin.css';
 
 export default function Login() {
@@ -82,7 +83,7 @@ export default function Login() {
                         {tenant?.branding?.logo_url ? (
                             <img src={tenant.branding.logo_url} alt={tenant.tenant_name} style={{ height: '40px', width: 'auto' }} />
                         ) : (
-                            <img src="/logo-enterprise.png" alt="CogniVectra" style={{ height: '40px', width: 'auto' }} />
+                            <BrandLogo size="admin" variant="dark" />
                         )}
                         {tenant?.branding?.logo_url && (
                             <div style={{ textAlign: 'left' }}>

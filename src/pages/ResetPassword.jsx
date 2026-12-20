@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaLock, FaSpinner, FaChevronRight, FaShieldAlt } from 'react-icons/fa';
 import { Helmet } from 'react-helmet-async';
+import BrandLogo from '../components/BrandLogo';
 
 export default function ResetPassword() {
     const [password, setPassword] = useState('');
@@ -274,14 +275,14 @@ export default function ResetPassword() {
                 </Helmet>
                 <div className="login-header">
                     <h1 style={{ position: 'absolute', width: '1px', height: '1px', padding: 0, margin: '-1px', overflow: 'hidden', clip: 'rect(0,0,0,0)', border: 0 }}>Reset Access Code Authorization</h1>
-                    <motion.img
+                    <motion.div
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         transition={{ delay: 0.3 }}
-                        src="/logo-enterprise.png"
-                        alt="CogniVectra"
-                        style={{ height: '32px', width: 'auto', margin: '0 auto 1.5rem' }}
-                    />
+                        style={{ display: 'flex', justifyContent: 'center', marginBottom: '1.5rem' }}
+                    >
+                        <BrandLogo size="admin" variant="dark" />
+                    </motion.div>
                     <h2>Reset Access Code</h2>
                     <p>Establish a new secure entry key for your terminal.</p>
                 </div>

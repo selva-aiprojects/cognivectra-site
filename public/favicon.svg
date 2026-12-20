@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 68 68" width="64" height="64" fill="none">
+  <defs>
+    <radialGradient id="cv-aura" cx="50%" cy="46%" r="50%">
+      <stop offset="0%" stop-color="#4f46e5" stop-opacity="0.45" />
+      <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#4f46e5" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="cv-hex" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="50%" stop-color="#6366f1" />
+      <stop offset="100%" stop-color="#c084fc" />
+    </linearGradient>
+
+    <linearGradient id="cv-orbit" x1="6" y1="48" x2="58" y2="12" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.18" />
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#c084fc" stop-opacity="1" />
+    </linearGradient>
+
+    <linearGradient id="cv-vl" x1="16" y1="20" x2="32" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#4f46e5" />
+    </linearGradient>
+
+    <linearGradient id="cv-vr" x1="48" y1="20" x2="32" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#c084fc" />
+      <stop offset="100%" stop-color="#6366f1" />
+    </linearGradient>
+
+    <radialGradient id="cv-spark" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="68%" stop-color="#bae6fd" />
+      <stop offset="100%" stop-color="#38bdf8" />
+    </radialGradient>
+  </defs>
+
+  <!-- Soft ambient neural aura -->
+  <circle cx="32" cy="30" r="29" fill="url(#cv-aura)" />
+
+  <!-- Sweeping diagonal vector orbit with tangent-aligned directional arrowhead -->
+  <g transform="rotate(-24 32 32)">
+    <path
+      d="M 4 32 A 28 11 0 0 0 57.96 36.12"
+      stroke="url(#cv-orbit)"
+      stroke-width="2"
+      stroke-linecap="round"
+    />
+    <polygon points="61.2,33 55.1,35.3 58.7,39" fill="#c084fc" />
+  </g>
+
+  <!-- Isometric 3D vector space facets (embedding lattice) -->
+  <polygon points="32,8 52.8,20 32,32 11.2,20" fill="#38bdf8" fill-opacity="0.2" />
+  <polygon points="11.2,20 32,32 32,56 11.2,44" fill="#6366f1" fill-opacity="0.26" />
+  <polygon points="52.8,20 32,32 32,56 52.8,44" fill="#c084fc" fill-opacity="0.3" />
+
+  <!-- Outer hexagonal vector wireframe -->
+  <polygon
+    points="32,8 52.8,20 52.8,44 32,56 11.2,44 11.2,20"
+    stroke="url(#cv-hex)"
+    stroke-width="2.2"
+    stroke-linejoin="round"
+  />
+
+  <!-- Precision neural synaptic vectors linking outer lattice to AI core -->
+  <g stroke="url(#cv-hex)" stroke-opacity="0.65" stroke-width="1.35">
+    <line x1="32" y1="8" x2="32" y2="14.2" />
+    <line x1="11.2" y1="20" x2="23.5" y2="23" />
+    <line x1="52.8" y1="20" x2="40.5" y2="23" />
+    <line x1="11.2" y1="44" x2="24" y2="36.5" stroke-opacity="0.38" />
+    <line x1="52.8" y1="44" x2="40" y2="36.5" stroke-opacity="0.38" />
+  </g>
+
+  <!-- Hero 3D Faceted Vector "V" Prism -->
+  <polygon points="15.8,20.2 22.6,24.1 32,39.2 32,50.2" fill="url(#cv-vl)" />
+  <polygon points="48.2,20.2 41.4,24.1 32,39.2 32,50.2" fill="url(#cv-vr)" />
+  <polyline
+    points="15.8,20.2 22.6,24.1 32,39.2 41.4,24.1 48.2,20.2"
+    stroke="#ffffff"
+    stroke-opacity="0.65"
+    stroke-width="1"
+    stroke-linejoin="round"
+  />
+  <line x1="32" y1="39.2" x2="32" y2="50.2" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1" />
+
+  <!-- Central 4-point AI Cognition Spark -->
+  <path
+    d="M32 14 C32.85 19.3 34.7 21.75 40 23 C34.7 24.25 32.85 26.7 32 32 C31.15 26.7 29.3 24.25 24 23 C29.3 21.75 31.15 19.3 32 14 Z"
+    fill="url(#cv-spark)"
+  />
+  <circle cx="32" cy="23" r="1.4" fill="#ffffff" />
+
+  <!-- Outer Bezier / Neural Control Point Nodes -->
+  <circle cx="11.2" cy="20" r="4.3" stroke="#38bdf8" stroke-opacity="0.48" stroke-width="1" />
+  <circle cx="52.8" cy="20" r="4.3" stroke="#c084fc" stroke-opacity="0.48" stroke-width="1" />
+
+  <circle cx="32" cy="8" r="2.7" fill="#38bdf8" />
+  <circle cx="52.8" cy="20" r="2.8" fill="#c084fc" />
+  <circle cx="52.8" cy="44" r="2.2" fill="#6366f1" />
+  <circle cx="32" cy="56" r="2.8" fill="#6366f1" />
+  <circle cx="11.2" cy="44" r="2.2" fill="#38bdf8" />
+  <circle cx="11.2" cy="20" r="2.8" fill="#38bdf8" />
+
+  <circle cx="32" cy="8" r="1" fill="#ffffff" fill-opacity="0.95" />
+  <circle cx="52.8" cy="20" r="1" fill="#ffffff" fill-opacity="0.95" />
+  <circle cx="11.2" cy="20" r="1" fill="#ffffff" fill-opacity="0.95" />
+  <circle cx="32" cy="56" r="1" fill="#ffffff" fill-opacity="0.95" />
+</svg>

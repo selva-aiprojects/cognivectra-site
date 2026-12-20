@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { trackEvent } from '../lib/analytics';
 import { supabase } from '../lib/supabase';
 import { FaSearch, FaMagic, FaTimes, FaArrowRight, FaClock, FaBolt } from 'react-icons/fa';
+import BrandLogo from './BrandLogo';
 
 const TRENDING = [
     { label: 'What is Healthezee?', icon: '🏥' },
@@ -19,8 +20,6 @@ const NeuralSearch = ({ isOpen, onClose }) => {
     const [history, setHistory] = useState([]);
     const [isFocused, setIsFocused] = useState(false);
     const inputRef = useRef(null);
-
-    const logo = '/logo-enterprise.png';
 
     useEffect(() => {
         if (isOpen) {
@@ -128,11 +127,7 @@ const NeuralSearch = ({ isOpen, onClose }) => {
                         background: 'rgba(99,102,241,0.04)',
                     }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem' }}>
-                            <img
-                                src={logo}
-                                alt="CogniVectra"
-                                style={{ height: '24px', width: 'auto', filter: 'brightness(1.2)' }}
-                            />
+                            <BrandLogo size="compact" variant="dark" showSubtitle={false} />
                             <div style={{ width: '1px', height: '16px', background: 'rgba(255,255,255,0.15)', margin: '0 0.2rem' }} />
                             <span style={{ fontSize: '0.85rem', fontWeight: '700', color: 'rgba(255,255,255,0.9)', letterSpacing: '0.02em' }}>
                                 AI Search

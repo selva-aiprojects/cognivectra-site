@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { supabase } from "../lib/supabase";
 import { Link, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
+import BrandLogo from "../components/BrandLogo";
 import {
   LuRocket,
   LuLinkedin,
@@ -718,7 +719,9 @@ export default function AdminEnhanced() {
                     </div>
                     <div style={{ padding: '30px', flex: 1, overflowY: 'auto', color: '#1e293b', fontFamily: 'serif' }}>
                       <div style={{ textAlign: 'center', marginBottom: '30px' }}>
-                        <img src="/logo-enterprise.png" alt="CogniVectra" style={{ height: '50px', width: 'auto', marginBottom: '10px' }} />
+                        <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '10px' }}>
+                          <BrandLogo size="admin" variant="light" />
+                        </div>
                         <div style={{ fontSize: '0.8rem', color: '#64748b' }}>Employment Offer Letter</div>
                       </div>
 
