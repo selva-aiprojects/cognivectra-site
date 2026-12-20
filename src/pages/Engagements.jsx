@@ -15,7 +15,7 @@ export default function Engagements() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
           >
-            <span className="hero-badge">🤝 Flexible Partnerships</span>
+            <span className="hero-badge">Flexible Partnerships</span>
 
             <h1>
               Engagement Models <br />
@@ -29,15 +29,15 @@ export default function Engagements() {
             </p>
 
             <div className="hero-cta">
-              <button onClick={() => { }} className="btn">
-                Request Demo
-              </button>
-              <Link to="/#services" className="btn-outline">
+              <Link to="/contact" className="btn">
+                Request Consultation
+              </Link>
+              <Link to="/services" className="btn-outline">
                 View Services
               </Link>
             </div>
 
-            <p className="hero-subtext" style={{ marginTop: "2rem", opacity: 0.6 }}>
+            <p className="hero-subtext">
               Complimentary consultation · Cost-effective solutions · No long-term lock-in
             </p>
           </motion.div>
@@ -57,12 +57,15 @@ export default function Engagements() {
 
       {/* MODELS GRID */}
       <section className="services-modern">
-        <h3>Our Engagement Models</h3>
+        <div className="section-header text-center">
+          <span className="hero-badge">How We Engage</span>
+          <h3>Our Engagement Models</h3>
+        </div>
 
         <div className="services-modern-grid">
 
           <div className="service-modern-card">
-            <h4>🚀 Enterprise Launch Pack (4–6 weeks)</h4>
+            <h4>Enterprise Launch Pack (4–6 weeks)</h4>
             <p>
               A focused engagement to set up your mission-critical cloud, CI/CD,
               observability, and core enterprise foundations.
@@ -75,7 +78,7 @@ export default function Engagements() {
           </div>
 
           <div className="service-modern-card">
-            <h4>🔄 Monthly Platform Support</h4>
+            <h4>Monthly Platform Support</h4>
             <p>
               Ongoing support to keep your cloud, automation, and platforms
               healthy as your product and team evolve.
@@ -88,7 +91,7 @@ export default function Engagements() {
           </div>
 
           <div className="service-modern-card">
-            <h4>🤝 Flexible Retainer</h4>
+            <h4>Flexible Retainer</h4>
             <p>
               Pay-as-you-go support for organizations that need ongoing expertise
               to maintain and evolve their production platforms.
@@ -101,7 +104,7 @@ export default function Engagements() {
           </div>
 
           <div className="service-modern-card">
-            <h4>👔 Strategic Advisory & Architecture</h4>
+            <h4>Strategic Advisory & Architecture</h4>
             <p>
               Executive-level technology leadership and architecture governance
               to align your platform with global business goals.
@@ -134,14 +137,21 @@ export default function Engagements() {
 
       {/* CTA */}
       <section className="cta-modern">
-        <h3>Which model fits your organization?</h3>
-        <p>
-          Not sure which engagement model is right for you?
-          Let’s discuss your platform goals and find the perfect architectural fit.
-        </p>
-        <Link to="/#services" className="btn">
-          Explore All Services
-        </Link>
+        <div className="container text-center">
+          <h3>Which model fits your organization?</h3>
+          <p>
+            Not sure which engagement model is right for you?
+            Let’s discuss your platform goals and find the perfect architectural fit.
+          </p>
+          <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+            <Link to="/contact" className="btn">
+              Start a Conversation
+            </Link>
+            <Link to="/services" className="btn-outline">
+              Explore All Services
+            </Link>
+          </div>
+        </div>
       </section>
 
     </main>

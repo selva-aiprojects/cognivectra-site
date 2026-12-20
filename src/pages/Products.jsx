@@ -288,16 +288,16 @@ export default function Products() {
                                 </div>
                                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem' }}>
                                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-                                        <span style={{ color: 'var(--accent-primary)', fontSize: '1.3rem' }}>{product.icon}</span>
+                                        <span style={{ color: 'var(--accent-light)', fontSize: '1.3rem' }}>{product.icon}</span>
                                         <h4 style={{ margin: 0, fontSize: '1.15rem' }}>{product.name}</h4>
                                     </div>
                                     <span className="hero-badge" style={{ fontSize: '0.62rem', margin: 0 }}>{product.status}</span>
                                 </div>
-                                <p style={{ color: 'var(--accent-primary)', fontSize: '0.85rem', fontWeight: '600', marginBottom: '0.5rem' }}>{product.tagline}</p>
+                                <p style={{ color: 'var(--accent-light)', fontSize: '0.85rem', fontWeight: '600', marginBottom: '0.5rem' }}>{product.tagline}</p>
                                 <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', flexGrow: 1 }}>{product.desc}</p>
                                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', margin: '0.75rem 0 1.25rem' }}>
                                     {product.capabilities.map((cap, j) => (
-                                        <span key={j} style={{ fontSize: '0.72rem', padding: '0.25rem 0.6rem', borderRadius: '100px', background: 'rgba(99,102,241,0.1)', border: '1px solid rgba(99,102,241,0.2)', color: 'var(--text-secondary)' }}>
+                                        <span key={j} style={{ fontSize: '0.72rem', padding: '0.25rem 0.6rem', borderRadius: '6px', background: 'var(--accent-soft)', border: '1px solid var(--accent-border)', color: 'var(--text-secondary)' }}>
                                             {cap}
                                         </span>
                                     ))}

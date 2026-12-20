@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Helmet } from "react-helmet-async";
+import { LuTarget, LuCompass, LuGem, LuHandshake, LuRocket, LuTrendingUp } from "react-icons/lu";
 import missionVision from "../assets/mission-vision.png";
 
 const fadeInUp = {
@@ -26,7 +27,7 @@ export default function Mission() {
               <title>Mission & Vision | Cognivectra</title>
               <meta name="description" content="Discover Cognivectra's mission to empower organizations through high-performance technology and our vision for accessible, production-ready AI and enterprise platforms." />
             </Helmet>
-            <span className="hero-badge">🎯 Mission & Vision</span>
+            <span className="hero-badge">Mission & Vision</span>
             <h1>High-Performance Technology <br />for Modern Enterprises</h1>
             <p>
               We help enterprises build reliable, automated platforms that scale
@@ -37,12 +38,12 @@ export default function Mission() {
               <Link to="/contact" className="btn">
                 Book Strategy Call
               </Link>
-              <Link to="/#services" className="btn-outline">
+              <Link to="/services" className="btn-outline">
                 View Services
               </Link>
             </div>
 
-            <p className="hero-subtext" style={{ marginTop: "2rem", opacity: 0.6 }}>
+            <p className="hero-subtext">
               Mission: Empower Organizations · Vision: Production-Ready Innovation
             </p>
           </motion.div>
@@ -80,14 +81,17 @@ export default function Mission() {
       </section>
 
       {/* PRINCIPLES */}
-      <section className="services-modern py-24">
-        <motion.h3 className="text-center mb-16" {...fadeInUp}>Our Guiding Principles</motion.h3>
+      <section className="services-modern">
+        <motion.div className="section-header text-center" {...fadeInUp}>
+          <span className="hero-badge">Principles</span>
+          <h3>Our Guiding Principles</h3>
+        </motion.div>
         <div className="services-modern-grid">
           {[
-            { icon: "🎯", title: "Business-First", desc: "We prioritize business outcomes and platform reliability over arbitrary technical complexity.", highlights: ["Strategic business outcomes", "Rapid time-to-market", "Production-ready foundations"] },
-            { icon: "🔭", title: "Long-Term Thinking", desc: "We build foundations that support today's needs and tomorrow's growth.", highlights: ["Future-ready choices", "Managed technical debt", "Growth-aligned systems"] },
-            { icon: "💎", title: "Excellence & Simplicity", desc: "Sophisticated solutions that remain remarkably simple to maintain.", highlights: ["Clean architecture", "Enterprise quality", "Intuitive interfaces"] },
-            { icon: "🤝", title: "Partnership Approach", desc: "We work as an extension of your team. Your success is our success.", highlights: ["Collaborative solving", "Knowledge transfer", "Long-term mindset"] }
+            { icon: <LuTarget />, title: "Business-First", desc: "We prioritize business outcomes and platform reliability over arbitrary technical complexity.", highlights: ["Strategic business outcomes", "Rapid time-to-market", "Production-ready foundations"] },
+            { icon: <LuCompass />, title: "Long-Term Thinking", desc: "We build foundations that support today's needs and tomorrow's growth.", highlights: ["Future-ready choices", "Managed technical debt", "Growth-aligned systems"] },
+            { icon: <LuGem />, title: "Excellence & Simplicity", desc: "Sophisticated solutions that remain remarkably simple to maintain.", highlights: ["Clean architecture", "Enterprise quality", "Intuitive interfaces"] },
+            { icon: <LuHandshake />, title: "Partnership Approach", desc: "We work as an extension of your team. Your success is our success.", highlights: ["Collaborative solving", "Knowledge transfer", "Long-term mindset"] }
           ].map((item, i) => (
             <motion.div
               key={i}
@@ -109,12 +113,15 @@ export default function Mission() {
       </section>
 
       {/* WHO WE SERVE */}
-      <section className="services-modern py-24 bg-slate-800/20">
-        <motion.h3 className="text-center mb-16" {...fadeInUp}>Who We Serve</motion.h3>
-        <div className="services-modern-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(400px, 1fr))' }}>
+      <section className="services-modern section-alt">
+        <motion.div className="section-header text-center" {...fadeInUp}>
+          <span className="hero-badge">Audience</span>
+          <h3>Who We Serve</h3>
+        </motion.div>
+        <div className="services-modern-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))' }}>
           {[
-            { icon: "🚀", title: "Scaling SaaS & AI Companies", desc: "Organizations building technical products that need mission-critical infrastructure to scale without technical debt.", highlights: ["Platform maturity", "Cloud-native scaling", "Enterprise deployment"] },
-            { icon: "📈", title: "Modern Enterprises", desc: "Established companies modernizing their architecture with GenAI, multi-tenancy, and high-reliability platform engineering.", highlights: ["Enterprise AI integration", "Modernization strategy", "Regulatory compliance"] }
+            { icon: <LuRocket />, title: "Scaling SaaS & AI Companies", desc: "Organizations building technical products that need mission-critical infrastructure to scale without technical debt.", highlights: ["Platform maturity", "Cloud-native scaling", "Enterprise deployment"] },
+            { icon: <LuTrendingUp />, title: "Modern Enterprises", desc: "Established companies modernizing their architecture with GenAI, multi-tenancy, and high-reliability platform engineering.", highlights: ["Enterprise AI integration", "Modernization strategy", "Regulatory compliance"] }
           ].map((item, i) => (
             <motion.div
               key={i}

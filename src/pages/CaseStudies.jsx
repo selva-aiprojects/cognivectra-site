@@ -106,17 +106,17 @@ export default function CaseStudies() {
 
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '2rem', marginTop: '1.5rem' }}>
                 <div>
-                  <h4 style={{ color: 'var(--accent-primary)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '0.75rem' }}>Challenge</h4>
+                  <h4 style={{ color: 'var(--accent-light)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '0.75rem' }}>Challenge</h4>
                   <p style={{ color: 'var(--text-secondary)', lineHeight: 1.7 }}>{cs.challenge}</p>
                 </div>
                 <div>
-                  <h4 style={{ color: 'var(--accent-primary)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '0.75rem' }}>What We Did</h4>
+                  <h4 style={{ color: 'var(--accent-light)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '0.75rem' }}>What We Did</h4>
                   <ul className="service-highlights" style={{ paddingLeft: '1.2rem' }}>
                     {cs.did.map((item, j) => <li key={j} style={{ fontSize: '0.9rem', marginBottom: '0.35rem' }}>{item}</li>)}
                   </ul>
                 </div>
                 <div>
-                  <h4 style={{ color: 'var(--accent-primary)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '0.75rem' }}>Verified Outcomes</h4>
+                  <h4 style={{ color: 'var(--accent-light)', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '0.75rem' }}>Verified Outcomes</h4>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
                     {cs.outcomes.map((o, j) => (
                       <div key={j} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>

@@ -117,15 +117,15 @@ export default function Contact() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
           >
-            <span className="hero-badge">💬 Strategic Gateway</span>
+            <span className="hero-badge">Contact Us</span>
 
             <h1>
-              Initiate <br />
+              Start a <br />
               Conversation
             </h1>
 
             <p>
-              Tell us about your platform requirements. No sales pressure — just direct access to Principal-level engineering insights and enterprise architecture strategy.
+              Tell us about your platform requirements. No sales pressure — just direct access to senior engineering insights and architecture guidance.
             </p>
 
             <div className="hero-cta">
@@ -158,23 +158,25 @@ export default function Contact() {
           >
             <div className="contact-tabs">
               <button
+                type="button"
                 className={`contact-tab ${activeTab === "message" ? "active" : ""}`}
                 onClick={() => {
                   setActiveTab("message");
                   trackEvent('tab_switch', { tab: 'message', location: 'Contact' });
                 }}
               >
-                <FaPaperPlane /> Dispatch Message
+                <FaPaperPlane /> Send a Message
               </button>
 
               <button
+                type="button"
                 className={`contact-tab ${activeTab === "call" ? "active" : ""}`}
                 onClick={() => {
                   setActiveTab("call");
                   trackEvent('tab_switch', { tab: 'call', location: 'Contact' });
                 }}
               >
-                <FaCalendarAlt /> Secure a Demo
+                <FaCalendarAlt /> Book a Demo
               </button>
             </div>
 
@@ -188,9 +190,9 @@ export default function Contact() {
                   className="contact-tab-panel"
                 >
                   <form onSubmit={handleSubmit}>
-                    <div className="contact-form-row" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2rem', marginBottom: '2rem' }}>
+                    <div className="contact-form-row">
                       <div className="form-group">
-                        <label className="contact-label">Identifier (Name)</label>
+                        <label className="contact-label">Full Name</label>
                         <input
                           type="text"
                           name="name"
@@ -201,7 +203,7 @@ export default function Contact() {
                       </div>
 
                       <div className="form-group">
-                        <label className="contact-label">Return Address (Email)</label>
+                        <label className="contact-label">Work Email</label>
                         <input
                           type="email"
                           name="email"
@@ -212,11 +214,11 @@ export default function Contact() {
                       </div>
                     </div>
 
-                    <div className="contact-form-row" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2rem', marginBottom: '2rem' }}>
+                    <div className="contact-form-row">
                       <div className="form-group">
                         <label className="contact-label">Organization Type</label>
                         <select name="stage" className="contact-input" defaultValue="">
-                          <option value="" disabled>Status</option>
+                          <option value="" disabled>Select organization type</option>
                           <option value="SaaS">SaaS / Product Company</option>
                           <option value="Mid-Market">Mid-Market Enterprise</option>
                           <option value="Enterprise">Global Enterprise / Healthcare</option>
@@ -224,9 +226,9 @@ export default function Contact() {
                       </div>
 
                       <div className="form-group">
-                        <label className="contact-label">Strategic Need</label>
+                        <label className="contact-label">How Can We Help?</label>
                         <select name="need" className="contact-input" defaultValue="">
-                          <option value="" disabled>Core Objective</option>
+                          <option value="" disabled>Select objective</option>
                           <option value="Architecture">Platform Architecture</option>
                           <option value="Development">Production Deployment</option>
                           <option value="Consulting">Strategic Advisory</option>
@@ -234,15 +236,15 @@ export default function Contact() {
                       </div>
                     </div>
 
-                    <div className="form-group" style={{ marginBottom: '2.5rem' }}>
-                      <label className="contact-label">Manuscript (Message)</label>
+                    <div className="form-group" style={{ marginBottom: '2rem' }}>
+                      <label className="contact-label">Message</label>
                       <textarea
                         name="message"
                         rows="5"
-                        placeholder="Detail your challenges..."
+                        placeholder="Tell us about your project or challenge..."
                         required
                         className="contact-input"
-                        style={{ resize: "none" }}
+                        style={{ resize: "vertical" }}
                       ></textarea>
                     </div>
 
@@ -251,9 +253,9 @@ export default function Contact() {
                         type="submit"
                         disabled={loading}
                         className="btn-primary"
-                        style={{ minWidth: '240px' }}
+                        style={{ minWidth: '220px' }}
                       >
-                        {loading ? "Transmitting..." : "Send Strategic Brief"}
+                        {loading ? "Sending..." : "Send Message"}
                       </button>
                     </div>
                   </form>
@@ -278,16 +280,16 @@ export default function Contact() {
                     rel="noopener noreferrer"
                     onClick={() => trackEvent('cta_click', { cta_name: 'View Available Slots', platform: 'calendly', location: 'Contact' })}
                     className="btn"
-                    style={{ padding: '1rem 3rem' }}
+                    style={{ padding: '0.9rem 2.5rem' }}
                   >
-                    📅 View Available Slots
+                    <FaCalendarAlt /> View Available Slots
                   </a>
 
                   <div className="contact-direct">
                     <a href="mailto:info@cognivectra.com" className="contact-item">
                       <span><FaEnvelope /></span>
                       <div>
-                        <strong style={{ color: 'white', display: 'block', marginBottom: '0.2rem' }}>Direct Line</strong>
+                        <strong style={{ color: 'var(--text-primary)', display: 'block', marginBottom: '0.2rem' }}>Email</strong>
                         <div style={{ fontSize: '0.9rem', color: 'var(--accent-light)' }}>info@cognivectra.com</div>
                       </div>
                     </a>
@@ -295,7 +297,7 @@ export default function Contact() {
                     <a href="https://wa.me/918825492600" target="_blank" rel="noreferrer" className="contact-item">
                       <span><FaWhatsapp /></span>
                       <div>
-                        <strong style={{ color: 'white', display: 'block', marginBottom: '0.2rem' }}>Rapid Comms</strong>
+                        <strong style={{ color: 'var(--text-primary)', display: 'block', marginBottom: '0.2rem' }}>WhatsApp</strong>
                         <div style={{ fontSize: '0.9rem', color: 'var(--accent-light)' }}>+91 8825492600</div>
                       </div>
                     </a>
@@ -314,11 +316,13 @@ export default function Contact() {
           className="services-modern"
           style={{ paddingTop: 0 }}
         >
-          <div className="contact-status glass-panel" style={{ borderRadius: '20px' }}>
-            <h4 style={{ color: message.includes("Alert") ? "#f87171" : "white" }}>
-              {message.includes("Thank you") ? "✅ Transmission Successful" : "🛰️ System Alternate"}
-            </h4>
-            <p style={{ margin: 0 }}>{message}</p>
+          <div className="container">
+            <div className="contact-status glass-panel" style={{ borderRadius: 'var(--radius-lg)' }} role="status">
+              <h4 style={{ color: message.includes("Alert") ? "#f87171" : "var(--text-primary)" }}>
+                {message.includes("Thank you") ? "Message Received" : "Saved for Follow-Up"}
+              </h4>
+              <p style={{ margin: 0 }}>{message}</p>
+            </div>
           </div>
         </motion.section>
       )}

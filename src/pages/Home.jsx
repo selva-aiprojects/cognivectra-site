@@ -18,12 +18,10 @@ import {
   LuPuzzle,
   LuWorkflow
 } from "react-icons/lu";
-import { FaCloud } from "react-icons/fa";
+import { FaCloud, FaAws } from "react-icons/fa";
 import {
-  SiAmazonwebservices,
   SiGooglecloud,
   SiKubernetes,
-  SiOpenai,
   SiSupabase
 } from "react-icons/si";
 import heroMain from "../assets/generated/hero-home-ultra-8k.png";
@@ -85,10 +83,12 @@ export default function Home() {
   }, [hash]);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [formStatus, setFormStatus] = useState(null);
 
   const handleArchitectureSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setFormStatus(null);
 
     try {
       const formData = new FormData(e.target);
@@ -131,11 +131,17 @@ export default function Home() {
         }
       });
 
-      alert("Transmission Successful. Our team will reach out to schedule your review session.");
+      setFormStatus({
+        type: 'success',
+        message: 'Thank you. Our team will reach out shortly to schedule your review session.'
+      });
       e.target.reset();
     } catch (err) {
       console.error("Submission error:", err);
-      alert("Submission error. Please try again or contact us directly.");
+      setFormStatus({
+        type: 'error',
+        message: 'Unable to submit right now. Please try again or contact us directly.'
+      });
     } finally {
       setIsSubmitting(false);
     }
@@ -201,42 +207,34 @@ export default function Home() {
         </div>
 
         {/* TRUST STRIP */}
-        <div style={{ width: '100%', borderTop: '1px solid rgba(255,255,255,0.05)', background: 'rgba(2, 6, 23, 0.3)', backdropFilter: 'blur(10px)' }}>
+        <div className="hero-trust-strip">
           <motion.div
-            className="container"
-            initial={{ opacity: 0, y: 30 }}
+            className="hero-trust-strip-inner"
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            style={{ padding: '2rem 2rem', textAlign: 'center' }}
           >
-            <p style={{ fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.2rem', opacity: 0.5, marginBottom: '1.5rem' }}>
+            <p className="hero-trust-label">
               Built On Enterprise Foundations
             </p>
-            <div style={{
-              display: 'flex',
-              justifyContent: 'center',
-              alignItems: 'center',
-              gap: '3.5rem',
-              flexWrap: 'wrap',
-              opacity: 0.6
-            }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <SiAmazonwebservices size={28} /> <span style={{ fontWeight: '600', fontSize: '0.9rem' }}>AWS</span>
+            <div className="hero-trust-logos">
+              <div className="hero-trust-logo-item">
+                <FaAws size={26} /> <span>AWS</span>
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <FaCloud size={26} /> <span style={{ fontWeight: '600', fontSize: '0.9rem' }}>Azure</span>
+              <div className="hero-trust-logo-item">
+                <FaCloud size={22} /> <span>Azure</span>
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <SiGooglecloud size={28} /> <span style={{ fontWeight: '600', fontSize: '0.9rem' }}>GCP</span>
+              <div className="hero-trust-logo-item">
+                <SiGooglecloud size={24} /> <span>GCP</span>
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <SiKubernetes size={28} /> <span style={{ fontWeight: '600', fontSize: '0.9rem' }}>Kubernetes</span>
+              <div className="hero-trust-logo-item">
+                <SiKubernetes size={24} /> <span>Kubernetes</span>
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <SiOpenai size={28} /> <span style={{ fontWeight: '600', fontSize: '0.9rem' }}>OpenAI</span>
+              <div className="hero-trust-logo-item">
+                <LuBrain size={22} /> <span>OpenAI</span>
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <SiSupabase size={28} /> <span style={{ fontWeight: '600', fontSize: '0.9rem' }}>Supabase</span>
+              <div className="hero-trust-logo-item">
+                <SiSupabase size={22} /> <span>Supabase</span>
               </div>
             </div>
           </motion.div>
@@ -317,7 +315,7 @@ export default function Home() {
               <ul className="service-highlights" style={{ margin: '1rem 0 1.25rem' }}>
                 {cap.features.map((f) => <li key={f} style={{ fontSize: '0.85rem', marginBottom: '0.35rem' }}>{f}</li>)}
               </ul>
-              <p style={{ fontSize: '0.8rem', color: 'var(--accent-primary)', marginBottom: '1.25rem' }}>{cap.highlight}</p>
+              <p style={{ fontSize: '0.8rem', color: 'var(--accent-light)', marginBottom: '1.25rem' }}>{cap.highlight}</p>
               <Link to={cap.to} className="btn-text" onClick={() => trackEvent('cta_click', { cta_name: `Explore ${cap.title}`, location: 'Home' })}>
                 Explore {cap.title} <LuArrowRight style={{ marginLeft: '0.4rem', verticalAlign: 'middle' }} />
               </Link>
@@ -327,7 +325,7 @@ export default function Home() {
       </section>
 
       {/* PRODUCTS & PLATFORMS */}
-      <section className="services-modern section-transition-wrap" style={{ background: 'rgba(2, 6, 23, 0.5)' }}>
+      <section className="services-modern section-alt">
         <motion.div
           className="section-header text-center"
           initial={{ opacity: 0, y: 20 }}
@@ -464,24 +462,23 @@ export default function Home() {
       </section>
 
       {/* INDUSTRIES */}
-      <section className="trust-modern" style={{ background: 'rgba(2, 6, 23, 0.4)', padding: '4rem 0' }}>
+      <section className="services-modern section-alt">
         <div className="container">
           <motion.div
             className="section-header text-center"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            style={{ marginBottom: '3rem' }}
           >
             <span className="hero-badge">Industries</span>
             <h3>Technology Built Around Business Context</h3>
-            <p style={{ color: "var(--text-secondary)", maxWidth: "700px", margin: "0 auto" }}>
+            <p>
               Cognivectra develops technology across industries where complex workflows, data,
               integration and operational reliability matter.
             </p>
           </motion.div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem' }}>
+          <div className="services-modern-grid">
             {[
               { icon: <LuActivity />, title: "Healthcare", desc: "Healthcare management, hospital operations, pharmacy and digital health platforms." },
               { icon: <LuUsers />, title: "HR & Talent", desc: "HR management, workforce operations and talent management." },
@@ -492,16 +489,15 @@ export default function Home() {
             ].map((ind, i) => (
               <motion.div
                 key={i}
-                className="glass-panel"
+                className="service-modern-card glass-panel"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                style={{ padding: '2rem', borderRadius: '20px', border: '1px solid rgba(255,255,255,0.06)' }}
+                transition={{ delay: i * 0.08 }}
               >
-                <div style={{ color: 'var(--accent-primary)', marginBottom: '1rem', fontSize: '1.75rem' }}>{ind.icon}</div>
-                <h4 style={{ fontSize: '1.1rem', marginBottom: '0.75rem' }}>{ind.title}</h4>
-                <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', lineHeight: 1.6, margin: 0 }}>{ind.desc}</p>
+                <div className="service-icon-wrapper">{ind.icon}</div>
+                <h4>{ind.title}</h4>
+                <p style={{ margin: 0 }}>{ind.desc}</p>
               </motion.div>
             ))}
           </div>
@@ -509,20 +505,19 @@ export default function Home() {
       </section>
 
       {/* HOW WE WORK */}
-      <section className="trust-modern" style={{ background: 'rgba(2, 6, 23, 0.4)', padding: '4rem 0' }}>
+      <section className="services-modern section-alt">
         <div className="container">
           <motion.div
             className="section-header text-center"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            style={{ marginBottom: '3rem' }}
           >
             <span className="hero-badge">How We Work</span>
             <h3>From Technology Challenge to Production Outcome</h3>
           </motion.div>
 
-          <div className="services-modern-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }}>
+          <div className="services-modern-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))' }}>
             {[
               { step: "01", icon: <LuCompass />, title: "Discover", desc: "Understand the business problem, users, constraints and desired outcomes." },
               { step: "02", icon: <LuPuzzle />, title: "Architect & Design", desc: "Define solution architecture, technology strategy, product experiences and data flows." },
@@ -531,20 +526,17 @@ export default function Home() {
             ].map((step, i) => (
               <motion.div
                 key={i}
-                className="glass-panel"
+                className="service-modern-card glass-panel"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.08 }}
-                style={{ padding: '1.75rem', borderRadius: '18px', border: '1px solid rgba(255,255,255,0.06)' }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.9rem' }}>
-                  <div style={{ width: '34px', height: '34px', borderRadius: '50%', background: 'rgba(99,102,241,0.15)', border: '1px solid rgba(99,102,241,0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.8rem', fontWeight: '700', color: 'var(--accent-primary)' }}>
-                    {step.step}
-                  </div>
+                  <div className="step-badge">{step.step}</div>
                   <h4 style={{ fontSize: '1.05rem', margin: 0 }}>{step.title}</h4>
                 </div>
-                <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: 1.6, margin: 0 }}>{step.desc}</p>
+                <p style={{ margin: 0 }}>{step.desc}</p>
               </motion.div>
             ))}
           </div>
@@ -571,7 +563,7 @@ export default function Home() {
               own software products and industry platforms across healthcare, HR, hospitality,
               finance, retail, banking and AI.
             </p>
-            <blockquote style={{ borderLeft: '3px solid var(--accent-primary)', paddingLeft: '1rem', margin: '1.5rem 0', opacity: 0.85 }}>
+            <blockquote style={{ borderLeft: '3px solid var(--accent-light)', paddingLeft: '1rem', margin: '1.5rem 0', opacity: 0.9 }}>
               Successful AI is not just about models. It requires strong architecture, reliable data,
               secure infrastructure, thoughtful product design and disciplined engineering.
             </blockquote>
@@ -583,11 +575,11 @@ export default function Home() {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
           >
-            <div className="service-modern-card glass-panel" style={{ textAlign: 'center', padding: '3rem' }}>
-              <div style={{ fontSize: '3rem', color: 'var(--accent-primary)', fontWeight: '800' }}>25+</div>
-              <p style={{ opacity: 0.8, fontSize: '1.05rem' }}>Years of Enterprise Technology Experience</p>
-              <div style={{ fontSize: '3rem', color: 'var(--accent-primary)', fontWeight: '800', marginTop: '2rem' }}>40+</div>
-              <p style={{ opacity: 0.8, fontSize: '1.05rem' }}>Platforms Built</p>
+            <div className="service-modern-card glass-panel" style={{ textAlign: 'center', padding: '3rem', width: '100%', maxWidth: '420px' }}>
+              <div style={{ fontSize: '3rem', color: 'var(--accent-light)', fontWeight: '800', fontVariantNumeric: 'tabular-nums' }}>25+</div>
+              <p style={{ fontSize: '1.05rem', marginBottom: '2rem' }}>Years of Enterprise Technology Experience</p>
+              <div style={{ fontSize: '3rem', color: 'var(--accent-light)', fontWeight: '800', fontVariantNumeric: 'tabular-nums' }}>40+</div>
+              <p style={{ fontSize: '1.05rem', margin: 0 }}>Platforms Built</p>
             </div>
           </motion.div>
         </div>
@@ -595,20 +587,20 @@ export default function Home() {
 
       {/* STRATEGIC ENGAGEMENT FORM */}
       <section id="architecture-review" className="services-modern" style={{ position: 'relative', overflow: 'hidden' }}>
-        <div className="login-grid" style={{ opacity: 0.2 }} />
-        <div className="container">
-          <div className="glass-panel" style={{ padding: '4rem', borderRadius: '30px', border: '1px solid rgba(255,255,255,0.1)' }}>
-            <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
+        <div className="grid-pattern" />
+        <div className="container relative z-10">
+          <div className="glass-panel" style={{ padding: 'clamp(1.75rem, 4vw, 3.5rem)' }}>
+            <div className="section-header text-center" style={{ padding: 0, marginBottom: '2.5rem' }}>
               <span className="hero-badge">Talk to Cognivectra</span>
-              <h2 style={{ marginBottom: '1rem', fontSize: '2.5rem' }}>Have a Technology Challenge or Product Idea?</h2>
-              <p style={{ maxWidth: '700px', margin: '0 auto', color: 'var(--text-secondary)' }}>
+              <h2>Have a Technology Challenge or Product Idea?</h2>
+              <p>
                 Whether you're exploring AI, modernizing your cloud environment or building your next
                 digital product, request a direct technical discussion with our architects.
               </p>
             </div>
 
             <form onSubmit={handleArchitectureSubmit} style={{ maxWidth: '800px', margin: '0 auto' }}>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2rem', marginBottom: '2rem' }}>
+              <div className="contact-form-row">
                 <div className="form-group">
                   <label className="contact-label">Full Name</label>
                   <input type="text" name="name" required className="contact-input" placeholder="Enter your name" />
@@ -619,7 +611,7 @@ export default function Home() {
                 </div>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2rem', marginBottom: '2rem' }}>
+              <div className="contact-form-row">
                 <div className="form-group">
                   <label className="contact-label">Organization</label>
                   <input type="text" name="organization" required className="contact-input" placeholder="Company name" />
@@ -638,16 +630,22 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className="form-group" style={{ marginBottom: '2.5rem' }}>
+              <div className="form-group" style={{ marginBottom: '2rem' }}>
                 <label className="contact-label">Tell us about your challenge</label>
-                <textarea name="challenge" rows="4" className="contact-input" required placeholder="Briefly describe the challenge, product idea or initiative..." style={{ resize: 'none' }}></textarea>
+                <textarea name="challenge" rows="4" className="contact-input" required placeholder="Briefly describe the challenge, product idea or initiative..." style={{ resize: 'vertical' }}></textarea>
               </div>
 
               <div style={{ textAlign: 'center' }}>
-                <button type="submit" disabled={isSubmitting} className="btn-primary" style={{ padding: '1rem 4rem' }}>
-                  {isSubmitting ? "Transmitting..." : "Start the Conversation"}
+                <button type="submit" disabled={isSubmitting} className="btn-primary" style={{ padding: '0.9rem 2.75rem' }}>
+                  {isSubmitting ? "Sending..." : "Start the Conversation"}
                 </button>
               </div>
+
+              {formStatus && (
+                <div className={`form-status-banner ${formStatus.type === 'error' ? 'error' : ''}`} role="status">
+                  {formStatus.message}
+                </div>
+              )}
             </form>
           </div>
         </div>
@@ -680,56 +678,21 @@ export default function Home() {
       {/* Sticky CTA */}
       <motion.div
         className="sticky-cta-wrap"
-        initial={{ opacity: 0, scale: 0.8, y: 50 }}
-        animate={showStickyCTA ? { opacity: 1, scale: 1, y: 0 } : { opacity: 0, scale: 0.8, y: 50 }}
-        transition={{ type: "spring", stiffness: 200, damping: 20 }}
+        initial={{ opacity: 0, y: 24 }}
+        animate={showStickyCTA ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+        transition={{ duration: 0.25 }}
         style={{
           position: 'fixed',
-          bottom: '6rem',
+          bottom: '5.5rem',
           right: '1.5rem',
           zIndex: 100,
           pointerEvents: showStickyCTA ? 'auto' : 'none'
         }}
       >
-        <Link
-          to="/#architecture-review"
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '0.5rem',
-            background: 'linear-gradient(135deg, var(--accent-primary) 0%, #a855f7 100%)',
-            color: 'white',
-            textDecoration: 'none',
-            padding: '0.6rem 1.2rem',
-            borderRadius: '30px',
-            fontSize: '0.8rem',
-            fontWeight: '800',
-            letterSpacing: '0.5px',
-            boxShadow: '0 8px 25px rgba(99, 102, 241, 0.5)',
-            border: '1px solid rgba(255,255,255,0.2)'
-          }}
-        >
-          <motion.span
-            animate={{ rotate: [0, -10, 10, -10, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity, repeatDelay: 3 }}
-            style={{ display: 'inline-block' }}
-          >
-            <LuArrowRight size={16} />
-          </motion.span>
+        <Link to="/#architecture-review" className="sticky-cta-btn">
+          <LuArrowRight size={15} />
           Talk to Cognivectra
         </Link>
-        <motion.div
-          style={{
-            position: 'absolute',
-            inset: '-4px',
-            borderRadius: '30px',
-            background: 'var(--accent-primary)',
-            zIndex: -1,
-            opacity: 0.4
-          }}
-          animate={{ scale: [1, 1.15, 1], opacity: [0.4, 0, 0.4] }}
-          transition={{ duration: 2, repeat: Infinity }}
-        />
       </motion.div>
 
       {/* Demo Request Modal */}

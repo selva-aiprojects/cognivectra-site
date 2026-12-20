@@ -46,7 +46,7 @@ export default function WhoWeAre() {
               foundations across healthcare, HR, hospitality, finance, retail and banking.
             </p>
 
-            <p style={{ margin: "0 auto 3rem", opacity: 0.8 }}>
+            <p>
               We operate at the intersection of AI, cloud, data and systems engineering —
               helping enterprises modernize operations and build digital platforms that
               deliver production-ready results.
@@ -61,7 +61,7 @@ export default function WhoWeAre() {
               </Link>
             </div>
 
-            <p className="hero-subtext" style={{ marginTop: "2rem", opacity: 0.6 }}>
+            <p className="hero-subtext">
               Pragmatic · Sustainable · Enterprise-Ready
             </p>
           </motion.div>
@@ -82,7 +82,10 @@ export default function WhoWeAre() {
       {/* VALUES + APPROACH */}
       <section className="services-modern">
         <div className="grid-pattern"></div>
-        <h3>What Guides Our Work</h3>
+        <div className="section-header text-center relative z-10">
+          <span className="hero-badge">Our Principles</span>
+          <h3>What Guides Our Work</h3>
+        </div>
 
         <div className="services-modern-grid">
 
@@ -120,23 +123,23 @@ export default function WhoWeAre() {
       </section>
 
       {/* OFFERINGS */}
-      <section className="services-modern" style={{ background: 'rgba(5,7,12,0.6)' }}>
-        <h3>Capabilities</h3>
+      <section className="services-modern section-alt">
+        <div className="section-header text-center">
+          <span className="hero-badge">Capabilities</span>
+          <h3>What We Build</h3>
+        </div>
 
         <div className="services-modern-grid">
 
           <div className="service-modern-card">
-            <div className="industry-header">
-              <img src={cloudImage} alt="Cloud foundations" className="industry-icon" />
-              <h4>Cloud & Platform Foundations</h4>
-            </div>
+            <h4>Cloud & Platform Foundations</h4>
             <ul>
               <li>Enterprise-grade cloud landing zones</li>
               <li>Cloud-native and hybrid SaaS architecture</li>
               <li>Multi-environment setups with security</li>
               <li>Data and observability integration</li>
             </ul>
-            <div className="industry-visual" style={{ marginTop: '1.5rem' }}>
+            <div className="industry-visual" style={{ marginTop: 'auto' }}>
               <img
                 src={cloudImage}
                 alt="Cloud foundations"
@@ -146,16 +149,13 @@ export default function WhoWeAre() {
           </div>
 
           <div className="service-modern-card">
-            <div className="industry-header">
-              <img src={automationImage} alt="Automation" className="industry-icon" />
-              <h4>Intelligent Operations</h4>
-            </div>
+            <h4>Intelligent Operations</h4>
             <ul>
               <li>Lean operations optimization</li>
               <li>Workflow orchestration</li>
               <li>API-based automation engines</li>
             </ul>
-            <div className="industry-visual" style={{ marginTop: '1.5rem' }}>
+            <div className="industry-visual" style={{ marginTop: 'auto' }}>
               <img
                 src={automationImage}
                 alt="Intelligent Operations"
@@ -165,16 +165,13 @@ export default function WhoWeAre() {
           </div>
 
           <div className="service-modern-card">
-            <div className="industry-header">
-              <img src={aiImage} alt="Applied AI" className="industry-icon" />
-              <h4>SaaS & Applied AI</h4>
-            </div>
+            <h4>SaaS & Applied AI</h4>
             <ul>
               <li>Reusable SaaS components</li>
               <li>Practical AI integration</li>
               <li>Human-in-the-loop patterns</li>
             </ul>
-            <div className="industry-visual" style={{ marginTop: '1.5rem' }}>
+            <div className="industry-visual" style={{ marginTop: 'auto' }}>
               <img
                 src={aiImage}
                 alt="Applied AI"
@@ -184,16 +181,13 @@ export default function WhoWeAre() {
           </div>
 
           <div className="service-modern-card">
-            <div className="industry-header">
-              <img src={advisoryImage} alt="Advisory" className="industry-icon" />
-              <h4>Strategic Advisory & Architecture</h4>
-            </div>
+            <h4>Strategic Advisory & Architecture</h4>
             <ul>
               <li>Technology roadmap planning</li>
               <li>Architecture reviews</li>
               <li>Strategic technology leadership</li>
             </ul>
-            <div className="industry-visual" style={{ marginTop: '1.5rem' }}>
+            <div className="industry-visual" style={{ marginTop: 'auto' }}>
               <img
                 src={advisoryImage}
                 alt="Fractional CTO & Advisory"

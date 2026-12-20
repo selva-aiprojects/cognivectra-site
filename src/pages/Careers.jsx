@@ -205,7 +205,7 @@ export default function Careers() {
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ duration: 0.8 }}
                     >
-                        <span className="hero-badge">💼 Join Our Team</span>
+                        <span className="hero-badge">Join Our Team</span>
 
                         <h1>
                             Build the Future <br />
@@ -263,19 +263,22 @@ export default function Careers() {
 
             {/* OPEN POSITIONS */}
             <section id="open-positions" className="services-modern">
-                <h3>Open Positions</h3>
+                <div className="section-header text-center">
+                    <span className="hero-badge">Careers</span>
+                    <h3>Open Positions</h3>
+                </div>
 
                 {jobPostings.length === 0 ? (
-                    <div style={{ textAlign: 'center', padding: '3rem' }}>
-                        <p style={{ fontSize: '1.1rem', color: 'var(--text-secondary)' }}>
+                    <div className="container" style={{ textAlign: 'center', padding: '1rem 1rem 2rem' }}>
+                        <p style={{ fontSize: '1.05rem', color: 'var(--text-secondary)' }}>
                             No open positions at the moment. Check back soon or submit a general application!
                         </p>
-                        <button onClick={() => openApplicationForm()} className="btn" style={{ marginTop: '2rem' }}>
+                        <button type="button" onClick={() => openApplicationForm()} className="btn" style={{ marginTop: '1.75rem' }}>
                             Submit General Application
                         </button>
                     </div>
                 ) : (
-                    <div className="services-modern-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(400px, 1fr))', gap: '2rem' }}>
+                    <div className="services-modern-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.75rem' }}>
                         {jobPostings.map((job, idx) => (
                             <motion.div
                                 key={job.id}
@@ -548,14 +551,16 @@ export default function Careers() {
 
             {/* CTA */}
             <section className="cta-modern">
-                <h3>Don't See the Right Role?</h3>
-                <p>
-                    We're always looking for talented individuals. Send us your resume
-                    and we'll keep you in mind for future opportunities.
-                </p>
-                <button onClick={() => openApplicationForm()} className="btn">
-                    Submit General Application
-                </button>
+                <div className="container text-center">
+                    <h3>Don't See the Right Role?</h3>
+                    <p>
+                        We're always looking for talented individuals. Send us your resume
+                        and we'll keep you in mind for future opportunities.
+                    </p>
+                    <button type="button" onClick={() => openApplicationForm()} className="btn">
+                        Submit General Application
+                    </button>
+                </div>
             </section>
         </main>
     );

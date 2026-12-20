@@ -70,10 +70,12 @@ const pricingPlans = [
 export default function HealthezeeDetail() {
     const { hash } = useLocation();
     const [isSubmitting, setIsSubmitting] = useState(false);
+    const [demoStatus, setDemoStatus] = useState(null);
 
     const handleQuickDemo = async (e) => {
         e.preventDefault();
         setIsSubmitting(true);
+        setDemoStatus(null);
         const email = e.target.email.value;
         const org = e.target.organization.value;
 
@@ -96,7 +98,7 @@ export default function HealthezeeDetail() {
             },
         ], { onConflict: "user_email" });
 
-        alert("Request received! Our team will contact you shortly.");
+        setDemoStatus("Request received! Our team will contact you shortly.");
         e.target.reset();
         setIsSubmitting(false);
     };
@@ -139,22 +141,28 @@ export default function HealthezeeDetail() {
                             Healthezee streamlines clinical workflows, patient management, and rapid onboarding for new providers.
                         </p>
 
-                        <div style={{ marginTop: '2.5rem', padding: '2rem', background: 'rgba(255,255,255,0.03)', borderRadius: '1.5rem', border: '1px solid rgba(255,255,255,0.1)', maxWidth: '500px' }}>
-                            <h4 style={{ fontSize: '1.1rem', marginBottom: '1rem' }}>Request a Live Demo</h4>
-                            <form onSubmit={handleQuickDemo} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                                <div style={{ display: 'flex', gap: '1rem' }}>
-                                    <input type="email" name="email" placeholder="Work Email" required style={{ flex: 1, padding: '0.8rem', borderRadius: '0.5rem', background: 'rgba(0,0,0,0.2)', border: '1px solid rgba(255,255,255,0.1)', color: 'white' }} />
-                                    <input type="text" name="organization" placeholder="Org" required style={{ width: '120px', padding: '0.8rem', borderRadius: '0.5rem', background: 'rgba(0,0,0,0.2)', border: '1px solid rgba(255,255,255,0.1)', color: 'white' }} />
+                        <div className="glass-panel" style={{ marginTop: '1.5rem', padding: '1.5rem', width: '100%', maxWidth: '500px' }}>
+                            <h4 style={{ fontSize: '1.05rem', marginBottom: '0.85rem' }}>Request a Live Demo</h4>
+                            <form onSubmit={handleQuickDemo} style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+                                <div className="product-demo-form" style={{ display: 'flex', gap: '0.75rem' }}>
+                                    <input type="email" name="email" placeholder="Work Email" required className="contact-input" style={{ flex: 1 }} />
+                                    <input type="text" name="organization" placeholder="Org" required className="contact-input" style={{ width: '140px' }} />
                                 </div>
-                                <button type="submit" disabled={isSubmitting} className="btn-primary" style={{ width: '100%', padding: '0.8rem' }}>
+                                <button type="submit" disabled={isSubmitting} className="btn-primary" style={{ width: '100%' }}>
                                     {isSubmitting ? "Processing..." : "Schedule My Demo"}
                                 </button>
                             </form>
-                            <p style={{ marginTop: '1rem', fontSize: '0.8rem', color: 'var(--text-secondary)', textAlign: 'center' }}>
-                                ⚡ Deployment-ready instances available today.
-                            </p>
+                            {demoStatus ? (
+                                <div className="form-status-banner" role="status" style={{ marginTop: '1rem' }}>
+                                    {demoStatus}
+                                </div>
+                            ) : (
+                                <p style={{ marginTop: '0.85rem', marginBottom: 0, fontSize: '0.8rem', color: 'var(--text-muted)', textAlign: 'center' }}>
+                                    Deployment-ready instances available today.
+                                </p>
+                            )}
                         </div>
-                        <div className="hero-cta">
+                        <div className="hero-cta" style={{ marginTop: '1.5rem' }}>
                             <Link to="/contact?product=healthezee" className="btn">
                                 Book Strategy Call
                             </Link>
@@ -347,15 +355,15 @@ export default function HealthezeeDetail() {
                             )}
                             <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
                                 <h4 style={{ marginBottom: '0.5rem' }}>{plan.name}</h4>
-                                <div style={{ fontSize: '3rem', fontWeight: '800', color: 'var(--accent-primary)' }}>
+                                <div style={{ fontSize: '2.75rem', fontWeight: '800', color: 'var(--accent-light)', fontVariantNumeric: 'tabular-nums' }}>
                                     {plan.price}
-                                    {plan.period && <span style={{ fontSize: '1rem', color: 'var(--text-secondary)' }}>/{plan.period}</span>}
+                                    {plan.period && <span style={{ fontSize: '1rem', color: 'var(--text-muted)' }}>/{plan.period}</span>}
                                 </div>
                                 <p style={{ color: 'var(--text-secondary)', marginTop: '0.5rem' }}>{plan.description}</p>
                             </div>
-                            <ul style={{ listStyle: 'none', padding: 0, marginBottom: '2rem' }}>
+                            <ul style={{ listStyle: 'none', padding: 0, marginBottom: '2rem', flex: 1 }}>
                                 {plan.features.map((feature, j) => (
-                                    <li key={j} style={{ padding: '0.5rem 0', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
+                                    <li key={j} style={{ padding: '0.5rem 0', borderBottom: '1px solid var(--border-subtle)', fontSize: '0.9rem' }}>
                                         ✓ {feature}
                                     </li>
                                 ))}

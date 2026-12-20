@@ -16,26 +16,15 @@ export default function ThemeSwitcher({ theme, setTheme }) {
     ];
 
     return (
-        <div className="theme-switcher-wrapper" style={{ position: 'relative', marginLeft: '0.5rem' }}>
+        <div className="theme-switcher-wrapper">
             <button
+                type="button"
                 onClick={() => setIsOpen(!isOpen)}
                 className="nav-theme-trigger"
-                style={{
-                    background: 'rgba(255,255,255,0.05)',
-                    border: '1px solid rgba(255,255,255,0.1)',
-                    color: 'white',
-                    height: '40px',
-                    width: '40px',
-                    borderRadius: '50%',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    cursor: 'pointer',
-                    transition: 'all 0.2s'
-                }}
                 aria-label="Switch Theme"
+                aria-expanded={isOpen}
             >
-                <FaPalette size={14} style={{ color: themes.find(t => t.id === theme)?.color || 'white' }} />
+                <FaPalette size={14} style={{ color: themes.find(t => t.id === theme)?.color || 'currentColor' }} />
             </button>
 
             <AnimatePresence>
@@ -46,54 +35,30 @@ export default function ThemeSwitcher({ theme, setTheme }) {
                             onClick={() => setIsOpen(false)}
                         />
                         <motion.div
-                            initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                            className="theme-switcher-menu"
+                            initial={{ opacity: 0, y: 8, scale: 0.97 }}
                             animate={{ opacity: 1, y: 0, scale: 1 }}
-                            exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                            style={{
-                                position: 'absolute',
-                                top: 'calc(100% + 15px)',
-                                right: 0,
-                                width: '180px',
-                                background: 'rgba(15, 23, 42, 0.95)',
-                                backdropFilter: 'blur(20px)',
-                                border: '1px solid rgba(255, 255, 255, 0.1)',
-                                borderRadius: '16px',
-                                boxShadow: '0 20px 40px rgba(0,0,0,0.4)',
-                                padding: '0.75rem',
-                                zIndex: 999
-                            }}
+                            exit={{ opacity: 0, y: 8, scale: 0.97 }}
+                            transition={{ duration: 0.16 }}
                         >
-                            <div style={{ fontSize: '0.7rem', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '0.05em', color: 'rgba(255,255,255,0.4)', marginBottom: '0.75rem', paddingLeft: '0.5rem' }}>
+                            <div className="theme-switcher-title">
                                 Select Experience
                             </div>
-                            <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                            <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
                                 {themes.map((t) => (
                                     <button
                                         key={t.id}
+                                        type="button"
+                                        className={`theme-switcher-option ${theme === t.id ? 'active' : ''}`}
                                         onClick={() => {
                                             setTheme(t.id);
                                             setIsOpen(false);
                                         }}
-                                        style={{
-                                            display: 'flex',
-                                            alignItems: 'center',
-                                            justifyContent: 'space-between',
-                                            padding: '0.6rem 0.75rem',
-                                            borderRadius: '8px',
-                                            background: theme === t.id ? 'rgba(255,255,255,0.05)' : 'transparent',
-                                            border: 'none',
-                                            color: theme === t.id ? 'white' : 'rgba(255,255,255,0.6)',
-                                            fontSize: '0.85rem',
-                                            fontWeight: theme === t.id ? '700' : '500',
-                                            cursor: 'pointer',
-                                            textAlign: 'left',
-                                            transition: 'all 0.2s'
-                                        }}
                                     >
-                                        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                                            <div style={{ width: '8px', height: '8px', borderRadius: '50%', background: t.color }} />
+                                        <span style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                                            <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: t.color, flexShrink: 0 }} />
                                             {t.label}
-                                        </div>
+                                        </span>
                                         {theme === t.id && <FaCheck size={10} style={{ color: t.color }} />}
                                     </button>
                                 ))}

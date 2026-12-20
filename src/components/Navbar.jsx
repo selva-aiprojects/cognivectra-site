@@ -4,7 +4,7 @@ import MegaMenu from "./MegaMenu";
 import {
   FaSearch, FaHome, FaCogs, FaRocket, FaBriefcase,
   FaGlobe, FaUsers, FaRss, FaEnvelope,
-  FaLinkedin, FaTwitter, FaFacebook, FaTimes
+  FaLinkedin, FaTwitter, FaFacebook
 } from "react-icons/fa";
 import { LuChartBar } from "react-icons/lu";
 import { trackEvent } from "../lib/analytics";
@@ -16,8 +16,6 @@ import productsImg from "../assets/generated/hero-products-ultra-8k.png";
 import resultsImg from "../assets/generated/hero-results-8k.png";
 import industriesImg from "../assets/generated/hero-industries-ultra-8k.png";
 import aboutImg from "../assets/generated/hero-whoweare-ultra-8k.png";
-
-const logo = "/logo-enterprise.png";
 
 import ThemeSwitcher from "./ThemeSwitcher";
 import BrandLogo from "./BrandLogo";
@@ -245,86 +243,58 @@ export default function SimpleNavbar({ setIsChatOpen, setIsDemoModalOpen, setDem
               />
             </div>
 
-            <NavLink to="/blog" className="nav-link desktop-only-link" style={{ marginLeft: '0.5rem' }}>
+            <NavLink to="/blog" className="nav-link desktop-only-link">
               Blog
             </NavLink>
 
-            {/* Request Demo Button (Primary CTA) */}
-            <Link
-              to="/contact"
-              onClick={() => trackEvent('cta_click', { cta_name: "Let's Talk", location: 'Navbar' })}
-              className="btn nav-cta"
-            >
-              Let's Talk
-            </Link>
+            <div className="nav-actions">
+              <Link
+                to="/contact"
+                onClick={() => trackEvent('cta_click', { cta_name: "Let's Talk", location: 'Navbar' })}
+                className="btn nav-cta"
+              >
+                Let's Talk
+              </Link>
 
-            {/* AI Assistant */}
-            <button
-              onClick={() => {
-                trackEvent('cta_click', { cta_name: 'AI Assistant', location: 'Navbar' });
-                setIsChatOpen(true);
-              }}
-              className="ai-chat-button"
-              aria-label="Chat with AI Assistant"
-            >
-              AI Assistant
-              <span className="ai-status-dot"></span>
-            </button>
+              <button
+                type="button"
+                onClick={() => {
+                  trackEvent('cta_click', { cta_name: 'AI Assistant', location: 'Navbar' });
+                  setIsChatOpen(true);
+                }}
+                className="ai-chat-button"
+                aria-label="Chat with AI Assistant"
+              >
+                AI Assistant
+              </button>
 
-            {/* Theme Selector */}
-            <ThemeSwitcher theme={theme} setTheme={setTheme} />
+              <ThemeSwitcher theme={theme} setTheme={setTheme} />
 
-            {/* Neural Search Trigger */}
-            <button
-              id="neural-search-trigger"
-              onClick={() => {
-                trackEvent('cta_click', { cta_name: 'Neural Search', location: 'Navbar' });
-                setIsSearchOpen(true);
-              }}
-              style={{
-                background: 'rgba(255,255,255,0.05)',
-                border: '1px solid rgba(255,255,255,0.1)',
-                color: 'white',
-                height: '40px',
-                width: '40px',
-                borderRadius: '50%',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                marginLeft: '0.5rem',
-                cursor: 'pointer',
-                transition: 'all 0.2s'
-              }}
-              className="nav-search-trigger"
-              aria-label="Open AI Neural Search"
-              onMouseEnter={(e) => e.target.style.borderColor = 'var(--accent-primary)'}
-              onMouseLeave={(e) => e.target.style.borderColor = 'rgba(255,255,255,0.1)'}
-            >
-              <FaSearch size={14} />
-            </button>
+              <button
+                type="button"
+                id="neural-search-trigger"
+                onClick={() => {
+                  trackEvent('cta_click', { cta_name: 'Neural Search', location: 'Navbar' });
+                  setIsSearchOpen(true);
+                }}
+                className="nav-search-trigger nav-icon-btn"
+                aria-label="Open AI Neural Search"
+              >
+                <FaSearch size={14} />
+              </button>
+            </div>
           </nav>
 
-          {/* Mobile Actions (Search + Hamburger) */}
+          {/* Mobile Actions (Search + Theme + Hamburger) */}
           <div className="mobile-actions">
             <button
+              type="button"
               onClick={() => {
                 trackEvent('cta_click', { cta_name: 'Neural Search', location: 'Mobile Header' });
                 setIsSearchOpen(true);
               }}
-              className="nav-search-trigger mobile-only"
+              className="nav-search-trigger nav-icon-btn mobile-only"
               aria-label="Open AI Neural Search"
-              style={{
-                background: 'rgba(255,255,255,0.05)',
-                border: '1px solid rgba(255,255,255,0.1)',
-                color: 'white',
-                height: '40px',
-                width: '40px',
-                borderRadius: '50%',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                cursor: 'pointer'
-              }}
             >
               <FaSearch size={14} />
             </button>
@@ -384,7 +354,6 @@ export default function SimpleNavbar({ setIsChatOpen, setIsDemoModalOpen, setDem
                 <FaSearch size={12} />
               </div>
               <span>Ask Cognivectra AI...</span>
-              <div className="ai-badge-tiny">AI</div>
             </button>
           </div>
 
@@ -410,9 +379,9 @@ export default function SimpleNavbar({ setIsChatOpen, setIsDemoModalOpen, setDem
             <NavLink to="/blog" onClick={() => setMobileMenuOpen(false)}>
               <FaRss className="mobile-icon" /> Blog
             </NavLink>
-            <NavLink to="/careers" onClick={() => setMobileMenuOpen(false)} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <NavLink to="/careers" onClick={() => setMobileMenuOpen(false)}>
               <FaBriefcase className="mobile-icon" /> Careers
-              <span style={{ fontSize: '0.6rem', background: 'var(--accent-primary)', padding: '2px 6px', borderRadius: '4px', fontWeight: '800' }}>Hiring</span>
+              <span className="mega-menu-tag" style={{ marginLeft: 'auto' }}>Hiring</span>
             </NavLink>
             <NavLink to="/contact" onClick={() => setMobileMenuOpen(false)}>
               <FaEnvelope className="mobile-icon" /> Contact
@@ -422,14 +391,15 @@ export default function SimpleNavbar({ setIsChatOpen, setIsDemoModalOpen, setDem
           <div className="mobile-social-wrap">
             <span className="social-label">Join Our Network</span>
             <div className="mobile-social-links">
-              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer"><FaLinkedin /></a>
-              <a href="https://www.facebook.com/profile.php?id=61582266623883" target="_blank" rel="noopener noreferrer"><FaFacebook /></a>
-              <a href="https://twitter.com" target="_blank" rel="noopener noreferrer"><FaTwitter /></a>
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><FaLinkedin /></a>
+              <a href="https://www.facebook.com/profile.php?id=61582266623883" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><FaFacebook /></a>
+              <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><FaTwitter /></a>
             </div>
           </div>
 
           <div className="mobile-menu-footer">
             <button
+              type="button"
               onClick={() => {
                 setMobileMenuOpen(false);
                 setIsChatOpen(true);
@@ -437,7 +407,6 @@ export default function SimpleNavbar({ setIsChatOpen, setIsDemoModalOpen, setDem
               className="mobile-ai-chat-button"
             >
               Chat with AI Assistant
-              <span className="mobile-ai-badge">NEW</span>
             </button>
 
             <NavLink

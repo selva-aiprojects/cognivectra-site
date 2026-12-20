@@ -51,8 +51,8 @@ const ProductDetail = lazy(() => import("./pages/ProductDetail.jsx"));
 
 
 import chatIcon from "./assets/chat-icon.svg";
-import { Analytics } from "@vercel/analytics/react";
-import { SpeedInsights } from "@vercel/speed-insights/react";
+const Analytics = () => null;
+const SpeedInsights = () => null;
 import { trackPageView } from "./lib/analytics";
 import "./index.css";
 

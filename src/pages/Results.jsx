@@ -170,13 +170,13 @@ export default function Results() {
       </section>
 
       {/* CTA */}
-      <section className="cta-modern" style={{ position: 'relative', overflow: 'hidden', padding: '8rem 2rem' }}>
-        <div className="container" style={{ position: 'relative', zIndex: 10, textAlign: 'center' }}>
+      <section className="cta-modern">
+        <div className="container text-center">
           <h3>Ready to Scale Your Impact?</h3>
-          <p style={{ maxWidth: '600px', margin: '0 auto 2.5rem', color: 'var(--text-secondary)' }}>
+          <p>
             Whether you need to bridge the "Architecture Gap" or accelerate your GenAI roadmap, our engineering team is ready to deploy.
           </p>
-          <Link to="/contact" className="btn" style={{ padding: '1rem 3rem' }}>
+          <Link to="/contact" className="btn">
             Start Your Strategy Session
           </Link>
         </div>

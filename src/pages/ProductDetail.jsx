@@ -114,6 +114,7 @@ export default function ProductDetail() {
     const { slug } = useParams();
     const product = productData[slug];
     const [isSubmitting, setIsSubmitting] = useState(false);
+    const [demoStatus, setDemoStatus] = useState(null);
 
     if (!product) {
         return <Navigate to="/products" replace />;
@@ -131,6 +132,7 @@ export default function ProductDetail() {
             organization: org
         }, 'CONVERSION');
 
+        setDemoStatus(null);
         await supabase.from("chat_conversations").upsert([
             {
                 user_name: "Quick Demo Lead",
@@ -144,7 +146,7 @@ export default function ProductDetail() {
             },
         ], { onConflict: "user_email" });
 
-        alert("Request received! Our team will contact you shortly.");
+        setDemoStatus("Request received! Our team will contact you shortly.");
         e.target.reset();
         setIsSubmitting(false);
     };
@@ -166,7 +168,7 @@ export default function ProductDetail() {
                     >
                         <span className="hero-badge">{product.badge}</span>
                         <h1>{product.title}</h1>
-                        <p style={{ color: 'var(--accent-primary)', fontWeight: '600', marginBottom: '0.5rem' }}>{product.tagline}</p>
+                        <p style={{ color: 'var(--accent-light)', fontWeight: '600', marginBottom: '0.5rem' }}>{product.tagline}</p>
                         <p>{product.description}</p>
                         <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
                             <strong style={{ color: 'white' }}>Best for:</strong> {product.bestFor}
@@ -205,22 +207,27 @@ export default function ProductDetail() {
                 </div>
             </section>
 
-            <section className="services-modern" style={{ background: 'rgba(2, 6, 23, 0.5)' }}>
+            <section className="services-modern section-alt">
                 <div className="container" style={{ maxWidth: '720px' }}>
-                    <motion.div className="glass-panel" {...fadeInUp} style={{ padding: '2.5rem', borderRadius: '24px', border: '1px solid rgba(255,255,255,0.1)' }}>
+                    <motion.div className="glass-panel" {...fadeInUp} style={{ padding: 'clamp(1.75rem, 4vw, 2.5rem)' }}>
                         <h3 style={{ textAlign: 'center', marginBottom: '0.5rem' }}>Get a 15-Min Recorded Demo</h3>
                         <p style={{ textAlign: 'center', color: 'var(--text-secondary)', marginBottom: '1.5rem' }}>
                             See how {product.name} can help your organization.
                         </p>
                         <form onSubmit={handleQuickDemo} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                            <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
-                                <input type="email" name="email" placeholder="Work Email" required style={{ flex: 1, padding: '0.8rem', borderRadius: '0.5rem', background: 'rgba(0,0,0,0.2)', border: '1px solid rgba(255,255,255,0.1)', color: 'white', minWidth: '220px' }} />
-                                <input type="text" name="organization" placeholder="Org" required style={{ width: '140px', padding: '0.8rem', borderRadius: '0.5rem', background: 'rgba(0,0,0,0.2)', border: '1px solid rgba(255,255,255,0.1)', color: 'white' }} />
+                            <div className="product-demo-form" style={{ display: 'flex', gap: '0.75rem' }}>
+                                <input type="email" name="email" placeholder="Work Email" required className="contact-input" style={{ flex: 1 }} />
+                                <input type="text" name="organization" placeholder="Organization" required className="contact-input" style={{ width: '180px' }} />
                             </div>
-                            <button type="submit" disabled={isSubmitting} className="btn-primary" style={{ padding: '0.9rem' }}>
+                            <button type="submit" disabled={isSubmitting} className="btn-primary" style={{ padding: '0.85rem' }}>
                                 {isSubmitting ? "Processing..." : "Request Demo"}
                             </button>
                         </form>
+                        {demoStatus && (
+                            <div className="form-status-banner" role="status">
+                                {demoStatus}
+                            </div>
+                        )}
                     </motion.div>
                 </div>
             </section>

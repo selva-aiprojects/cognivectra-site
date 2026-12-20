@@ -9,16 +9,13 @@ export default function Footer() {
       <div className="footer-inner">
 
         {/* Brand Column */}
-        <div className="footer-brand" style={{ flex: '1.5' }}>
-          <Link to="/" className="brand" style={{ flexDirection: 'column', alignItems: 'flex-start', margin: 0, gap: '0.8rem' }}>
+        <div className="footer-brand">
+          <Link to="/" className="brand">
             <BrandLogo size="footer" />
-            <span className="brand-tagline" style={{ fontSize: '0.7rem', display: 'block', maxWidth: '280px' }}>
-              AI-Native Technology. Built for Business.
-            </span>
           </Link>
-          <p className="footer-tagline" style={{ marginTop: '1.25rem', maxWidth: '280px', fontSize: '0.85rem' }}>
-            Cognivectra is an AI-native technology and product engineering
-            company that designs, builds and evolves software platforms.
+          <p className="footer-tagline">
+            AI-native technology and product engineering that designs, builds,
+            and evolves enterprise software platforms.
           </p>
           <div className="footer-cta">
             <Link
@@ -86,15 +83,15 @@ export default function Footer() {
         <div className="footer-col">
           <h4>Contact</h4>
           <div className="footer-contact">
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', marginBottom: '1.25rem' }}>
-              <FaEnvelope style={{ color: 'var(--accent-light)', fontSize: '1.1rem', opacity: 0.8 }} />
-              <a href="mailto:info@cognivectra.com" style={{ fontSize: '0.9rem', color: 'var(--text-primary)' }}>
+            <div className="footer-contact-item">
+              <FaEnvelope style={{ color: 'var(--accent-light)', fontSize: '1rem', flexShrink: 0 }} />
+              <a href="mailto:info@cognivectra.com">
                 info@cognivectra.com
               </a>
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', marginBottom: '1.5rem' }}>
-              <FaWhatsapp style={{ color: '#25D366', fontSize: '1.1rem', opacity: 0.8 }} />
-              <a href="https://wa.me/918825492600" style={{ fontSize: '0.9rem', color: 'var(--text-primary)' }}>
+            <div className="footer-contact-item">
+              <FaWhatsapp style={{ color: '#25D366', fontSize: '1rem', flexShrink: 0 }} />
+              <a href="https://wa.me/918825492600">
                 +91 8825492600
               </a>
             </div>
@@ -121,9 +118,9 @@ export default function Footer() {
           © {new Date().getFullYear()} Cognivectra Innovations. All rights reserved.
         </div>
         <div className="footer-legal">
-          <Link to="/privacy">Privacy</Link>
-          <Link to="/terms">Terms</Link>
-          <Link to="/cookies">Cookies</Link>
+          <Link to="/contact">Contact</Link>
+          <Link to="/who-we-are">About</Link>
+          <Link to="/careers">Careers</Link>
         </div>
       </div>
     </footer>

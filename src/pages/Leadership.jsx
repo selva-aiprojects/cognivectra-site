@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
+import { LuCompass, LuCpu, LuSettings } from "react-icons/lu";
 import heroLeadership from "../assets/generated/hero-leadership-ultra-8k.png";
 
 const fadeInUp = {
@@ -26,7 +27,7 @@ export default function Leadership() {
                             <title>Leadership & Technical Vision | Cognivectra</title>
                             <meta name="description" content="Meet the leadership team at Cognivectra. Over 25 years of hands-on technical excellence and strategic vision in AI, cloud and platform engineering." />
                         </Helmet>
-                        <span className="hero-badge">💼 Leadership</span>
+                        <span className="hero-badge">Leadership</span>
                         <h1>Expertise That <br />Drives Innovation</h1>
                         <p>
                             With over 25 years of deep industry experience, our leadership
@@ -108,23 +109,23 @@ export default function Leadership() {
             </section>
 
             {/* LEADERSHIP PILLARS */}
-            <section className="services-modern py-24" style={{ background: 'rgba(5,7,12,0.4)' }}>
+            <section className="services-modern section-alt">
                 <div className="services-modern-grid">
                     {[
                         {
                             title: "Strategic Vision",
                             desc: "Mapping long-term technology roadmaps that align with business growth and market evolution.",
-                            icon: "🔭"
+                            icon: <LuCompass />
                         },
                         {
                             title: "Technical Depth",
                             desc: "Deep-rooted understanding of complex systems engineering and the latest advancements in AI/ML.",
-                            icon: "💻"
+                            icon: <LuCpu />
                         },
                         {
                             title: "Operational Excellence",
                             desc: "Championing lean methodologies and high-efficiency workflows in both service and product delivery.",
-                            icon: "⚙️"
+                            icon: <LuSettings />
                         }
                     ].map((pillar, i) => (
                         <motion.div
@@ -133,7 +134,7 @@ export default function Leadership() {
                             {...fadeInUp}
                             transition={{ delay: i * 0.1 }}
                         >
-                            <div className="service-icon-wrapper" style={{ fontSize: '2rem', marginBottom: '1.5rem' }}>{pillar.icon}</div>
+                            <div className="service-icon-wrapper">{pillar.icon}</div>
                             <h4>{pillar.title}</h4>
                             <p>{pillar.desc}</p>
                         </motion.div>

@@ -129,7 +129,7 @@ export default function Services() {
             >
               <div className="service-icon-wrapper">{cap.icon}</div>
               <h4>{cap.title}</h4>
-              <p style={{ color: 'var(--accent-primary)', fontSize: '0.95rem', fontWeight: '600' }}>{cap.tagline}</p>
+              <p style={{ color: 'var(--accent-light)', fontSize: '0.95rem', fontWeight: '600' }}>{cap.tagline}</p>
               <p>{cap.desc}</p>
               <ul className="service-highlights">
                 {cap.highlights.map((h, j) => <li key={j}>{h}</li>)}

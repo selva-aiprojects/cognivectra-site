@@ -9,6 +9,15 @@ import blogHero from "../assets/generated/hero-blog-8k.png";
 export default function Blog() {
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [email, setEmail] = useState("");
+  const [subscribeStatus, setSubscribeStatus] = useState(null);
+
+  const handleSubscribe = (e) => {
+    e.preventDefault();
+    if (!email.trim()) return;
+    setSubscribeStatus("Thanks for subscribing. We'll notify you when new articles are published.");
+    setEmail("");
+  };
 
   useEffect(() => {
     async function fetchPosts() {
@@ -46,7 +55,7 @@ export default function Blog() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
           >
-            <span className="hero-badge">📝 Insights</span>
+            <span className="hero-badge">Insights</span>
 
             <h1>
               Founder-Friendly <br />
@@ -62,12 +71,12 @@ export default function Blog() {
               <Link to="/contact" className="btn">
                 Talk to an Architect
               </Link>
-              <Link to="/#services" className="btn-outline">
+              <Link to="/services" className="btn-outline">
                 View Services
               </Link>
             </div>
 
-            <p className="hero-subtext" style={{ marginTop: "2rem", opacity: 0.6 }}>
+            <p className="hero-subtext">
               Cloud · Automation · SaaS · AI · Startup Engineering
             </p>
           </motion.div>
@@ -99,60 +108,51 @@ export default function Blog() {
 
       {/* POSTS GRID */}
       {!loading && posts.length > 0 && (
-        <section className="services-modern" style={{ paddingTop: '0' }}>
+        <section className="services-modern">
           <div className="container">
             {/* FEATURED POST */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              style={{ marginBottom: '5rem', marginTop: '-4rem', position: 'relative', zIndex: 10 }}
+              transition={{ duration: 0.6 }}
+              style={{ marginBottom: '4rem' }}
             >
-              <Link to={`/blog/${posts[0].slug}`} className="glass-panel" style={{
-                display: 'grid',
-                gridTemplateColumns: '1.2fr 1fr',
-                gap: '0',
-                overflow: 'hidden',
-                minHeight: '400px',
-                border: '1px solid rgba(255, 255, 255, 0.1)',
-                background: 'rgba(15, 23, 42, 0.8)',
-                borderRadius: '24px'
-              }}>
-                <div style={{ position: 'relative', overflow: 'hidden' }}>
+              <Link to={`/blog/${posts[0].slug}`} className="blog-featured-card">
+                <div style={{ position: 'relative', overflow: 'hidden', minHeight: '280px' }}>
                   <img
                     src={posts[0].image_url || blogHero}
                     alt={posts[0].title}
                     style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.5s ease' }}
                   />
-                  <div style={{ position: 'absolute', top: '2rem', left: '2rem' }}>
-                    <span className="hero-badge" style={{ background: 'var(--accent-primary)', color: 'white' }}>Featured Insight</span>
+                  <div style={{ position: 'absolute', top: '1.5rem', left: '1.5rem' }}>
+                    <span className="hero-badge" style={{ background: 'var(--accent-primary)', color: '#fff', marginBottom: 0 }}>Featured Insight</span>
                   </div>
                 </div>
-                <div style={{ padding: '3.5rem', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', marginBottom: '1.5rem', fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
+                <div style={{ padding: 'clamp(1.75rem, 3.5vw, 3rem)', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '1.25rem', marginBottom: '1.25rem', fontSize: '0.85rem', color: 'var(--text-muted)' }}>
                     <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}><FaCalendarAlt style={{ color: 'var(--accent-light)' }} /> {new Date(posts[0].published_at || posts[0].created_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}</span>
                     <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}><FaClock style={{ color: 'var(--accent-light)' }} /> {Math.ceil((posts[0].body?.length || 500) / 1000) + 2} min read</span>
                   </div>
-                  <h2 style={{ fontSize: '2.2rem', fontWeight: '800', lineHeight: '1.2', marginBottom: '1.5rem', letterSpacing: '-0.03em', color: '#fff' }}>{posts[0].title}</h2>
-                  <p style={{ fontSize: '1.1rem', color: 'var(--text-secondary)', marginBottom: '2.5rem', lineHeight: '1.6' }}>{posts[0].excerpt}</p>
-                  <div className="btn" style={{ alignSelf: 'flex-start', display: 'flex', alignItems: 'center', gap: '10px' }}>
+                  <h2 style={{ fontSize: 'clamp(1.5rem, 2.6vw, 2.1rem)', fontWeight: 700, lineHeight: 1.25, marginBottom: '1rem' }}>{posts[0].title}</h2>
+                  <p style={{ fontSize: '1rem', color: 'var(--text-secondary)', marginBottom: '1.75rem', lineHeight: 1.6 }}>{posts[0].excerpt}</p>
+                  <div className="btn" style={{ alignSelf: 'flex-start' }}>
                     Read Full Article <FaArrowRight style={{ fontSize: '0.8rem' }} />
                   </div>
                 </div>
               </Link>
             </motion.div>
 
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '3rem' }}>
+            <div className="section-header text-left" style={{ maxWidth: 'none', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1rem', marginBottom: '2.5rem' }}>
               <div>
-                <span className="hero-badge" style={{ marginBottom: '1rem' }}>Latest Publications</span>
+                <span className="hero-badge" style={{ marginBottom: '0.75rem' }}>Latest Publications</span>
                 <h3 style={{ margin: 0 }}>Fresh Perspectives</h3>
               </div>
-              <p style={{ color: 'var(--text-secondary)', maxWidth: '400px', fontSize: '0.95rem' }}>
+              <p style={{ color: 'var(--text-secondary)', maxWidth: '420px', fontSize: '0.95rem', margin: 0 }}>
                 Technical deep-dives and strategic frameworks for enterprise scaling and AI integration.
               </p>
             </div>
 
-            <div className="services-modern-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(380px, 1fr))', gap: '2.5rem' }}>
+            <div className="services-modern-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.75rem', padding: 0 }}>
               {posts.slice(1).map((post, idx) => (
                 <motion.div
                   key={post.slug}
@@ -214,30 +214,30 @@ export default function Blog() {
       {/* EMPTY STATE */}
       {!loading && posts.length === 0 && (
         <section className="services-modern">
-          <div className="container" style={{ maxWidth: '800px' }}>
-            <div className="glass-panel" style={{ textAlign: 'center', padding: '5rem 3rem', background: 'rgba(255, 255, 255, 0.02)' }}>
-              <div style={{ fontSize: '4rem', marginBottom: '2rem', opacity: 0.5 }}>🏗️</div>
-              <h3 style={{ fontSize: '2rem', fontWeight: '800' }}>Knowledge Foundation Loading</h3>
-              <p style={{ color: 'var(--text-secondary)', fontSize: '1.1rem', maxWidth: '500px', margin: '1rem auto 3rem' }}>
+          <div className="container" style={{ maxWidth: '760px' }}>
+            <div className="glass-panel" style={{ textAlign: 'center', padding: 'clamp(2.5rem, 5vw, 4.5rem) 2rem' }}>
+              <h3>New Technical Articles Coming Soon</h3>
+              <p style={{ color: 'var(--text-secondary)', fontSize: '1.05rem', maxWidth: '500px', margin: '0.75rem auto 2rem' }}>
                 We are currently crafting technical deep-dives on applied AI and SaaS engineering.
-                Subscribe to be the first to know when we publish.
+                Subscribe to be notified when we publish.
               </p>
-              <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center' }}>
+              <form onSubmit={handleSubscribe} style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center', flexWrap: 'wrap', maxWidth: '460px', margin: '0 auto' }}>
                 <input
                   type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
                   placeholder="name@company.com"
-                  style={{
-                    padding: '1rem 1.5rem',
-                    borderRadius: '12px',
-                    background: 'rgba(255, 255, 255, 0.05)',
-                    border: '1px solid rgba(255, 255, 255, 0.1)',
-                    color: '#fff',
-                    maxWidth: '300px',
-                    width: '100%'
-                  }}
+                  className="contact-input"
+                  style={{ flex: '1 1 240px', maxWidth: '300px' }}
                 />
-                <button className="btn">Notify Me</button>
-              </div>
+                <button type="submit" className="btn">Notify Me</button>
+              </form>
+              {subscribeStatus && (
+                <div className="form-status-banner" role="status" style={{ maxWidth: '460px', marginLeft: 'auto', marginRight: 'auto' }}>
+                  {subscribeStatus}
+                </div>
+              )}
             </div>
           </div>
         </section>
@@ -263,14 +263,16 @@ export default function Blog() {
 
       {/* CTA */}
       <section className="cta-modern">
-        <h3>Want Similar Results for Your Startup?</h3>
-        <p>
-          Share your current platform challenges and we’ll suggest
-          the smallest useful starting point.
-        </p>
-        <Link to="/#services" className="btn">
-          Explore Our Services
-        </Link>
+        <div className="container text-center">
+          <h3>Want Similar Results for Your Startup?</h3>
+          <p>
+            Share your current platform challenges and we’ll suggest
+            the smallest useful starting point.
+          </p>
+          <Link to="/services" className="btn">
+            Explore Our Services
+          </Link>
+        </div>
       </section>
 
     </main>
